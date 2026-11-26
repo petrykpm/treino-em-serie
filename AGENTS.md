@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep TanStack Start routing and route metadata; the framework router is required by the host.
+- Put local mock data in `src/data/mock.ts`, domain rules in `src/lib/workout.ts`, and persistence behind `src/lib/repo.ts`; this keeps a future data-service replacement isolated.
+- Use a hydration-safe Zustand store with deferred localStorage restoration for this frontend-only phase; no backend connection is needed.
+- Centralize Portuguese interface copy in `src/i18n/pt-BR.ts` and visual tokens in `src/styles.css` to keep the app consistent.
+- Register the generated offline worker only through the guarded PWA module; previews must never cache the application shell.
