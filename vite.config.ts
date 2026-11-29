@@ -1,18 +1,14 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
-//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
-//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
-// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
-// hosting already compresses at the edge.
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-
+// The host configuration owns React, TanStack Start, Tailwind and Worker bundling.
+import { defineConfig } from '@lovable.dev/vite-tanstack-config';
+import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
+ tanstackStart:{server:{entry:'server'}},
+ vite:{plugins:[VitePWA({
+  strategies:'generateSW',filename:'sw.js',registerType:'autoUpdate',injectRegister:null,devOptions:{enabled:false},
+  manifest:{name:'Treino',short_name:'Treino',lang:'pt-BR',start_url:'/',scope:'/',display:'standalone',theme_color:'#0B0B0F',background_color:'#0B0B0F',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/icon-512.png',sizes:'512x512',type:'image/png'},{src:'/icon-maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},
+  workbox:{navigateFallback:null,skipWaiting:true,clientsClaim:true,globPatterns:['**/*.{js,css,png,ico,woff2,webmanifest}'],runtimeCaching:[
+   {urlPattern:({request,url})=>(request.mode==='navigate'||(request.headers.get('Accept')==='text/html'&&['/','/treinos','/historico','/progresso','/perfil','/treino'].includes(url.pathname)))&&!url.pathname.startsWith('/~oauth')&&!url.pathname.startsWith('/api/'),handler:'NetworkFirst',options:{cacheName:'treino-pages',networkTimeoutSeconds:4,expiration:{maxEntries:20}}},
+   {urlPattern:({url,sameOrigin})=>sameOrigin&&/\/assets\/.*-[\w-]+\.(js|css|woff2)$/.test(url.pathname),handler:'CacheFirst',options:{cacheName:'treino-assets',expiration:{maxEntries:100}}},
+  ]}
+ })]}
 });

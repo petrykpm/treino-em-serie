@@ -7,7 +7,7 @@ import { pt, number, dateLabel } from '@/i18n/pt-BR';
 import { useTreino } from '@/lib/repo';
 import { workoutVolume } from '@/lib/workout';
 import type { Exercise, Workout, Routine } from '@/lib/types';
-export function Sheet({open,onClose,title,description,children}:{open:boolean;onClose:()=>void;title:string;description?:string;children:ReactNode}) {
+export function Sheet({open,onClose,title,description,children}:{open:boolean;onClose:()=>void;title:string;description?:string | undefined;children:ReactNode}) {
  return <Drawer open={open} onOpenChange={v=>{if(!v)onClose();}} shouldScaleBackground={false}><DrawerContent><DrawerHeader className="sheet-header"><div className="flex items-center justify-between gap-2"><DrawerTitle className="sheet-title">{title}</DrawerTitle><Button variant="ghost" size="icon" aria-label={pt.cancel} onClick={onClose}><X/></Button></div><DrawerDescription className={description?'sheet-description':'sr-only'}>{description??title}</DrawerDescription></DrawerHeader><div className="sheet-body">{children}</div></DrawerContent></Drawer>;
 }
 export function Empty({title,description,action,onAction}:{title:string;description:string;action?:string;onAction?:()=>void}) {

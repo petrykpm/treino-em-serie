@@ -10,8 +10,8 @@ import { Empty, HistoryCard, WorkoutDetail, useStartWorkout } from './common';
 import type { Workout } from '@/lib/types';
 import equipmentAsset from '@/assets/treino-equipment.asset.json';
 export function Home() {
- const {routines,history,active,settings}=useTreino();const now=useNow();const start=useStartWorkout();const [detail,setDetail]=useState<Workout|null>(null);
- const next=nextRoutine(routines,history);const recent=history.toSorted((a,b)=>b.startedAt-a.startedAt)[0];
+ const {routines,history,active,settings,plan}=useTreino();const now=useNow();const start=useStartWorkout();const [detail,setDetail]=useState<Workout|null>(null);
+ const next=nextRoutine(routines,history,plan,now||Date.now());const recent=history.slice().sort((a,b)=>b.startedAt-a.startedAt)[0];
  const monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
  const week=history.filter(w=>w.startedAt>=monday.getTime());const weeklyVolume=week.reduce((sum,w)=>sum+workoutVolume(w),0)*(settings.unit==='lb'?2.2046226218:1);
  const weeklyMinutes=week.reduce((sum,w)=>sum+((w.endedAt??w.startedAt)-w.startedAt)/60000,0);

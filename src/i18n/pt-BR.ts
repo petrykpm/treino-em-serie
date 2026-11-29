@@ -1,5 +1,5 @@
 export const pt = {
- app: 'Treino', today: 'Hoje', routines: 'Treinos', history: 'Histórico', progress: 'Progresso', profile: 'Perfil',
+ save: 'Salvar alterações', restDay: 'Descanso', schedule: 'Dias da semana', pair: 'Combinar com exercício', removePair: 'Desfazer Bi-set', effort: 'Esforço (RPE)', plusThirty: '+30s', app: 'Treino', today: 'Hoje', routines: 'Treinos', history: 'Histórico', progress: 'Progresso', profile: 'Perfil',
  local: 'Salvo neste aparelho', ready: 'Bora treinar?', greeting: 'Um treino de cada vez. Você está no caminho.', todayWorkout: 'Treino de hoje', start: 'Começar treino', resume: 'Continuar treino', freeWorkout: 'Treino livre',
  thisWeek: 'Sua semana', weeklyTarget: '3 treinos por semana', workouts: 'treinos', volume: 'Volume total', time: 'Tempo de treino', minutes: 'min', sessions: 'Treinos',
  yourPlan: 'Sua ficha de treino', viewAll: 'Ver todos', next: 'PRÓXIMO TREINO', suggested: 'SUGERIDO PARA HOJE', exercises: 'exercícios', sets: 'séries', lastWorkout: 'Último treino', details: 'Ver detalhes',

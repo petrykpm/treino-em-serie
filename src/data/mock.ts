@@ -14,7 +14,7 @@ export function makeMockHistory(now = Date.now()): Workout[] {
  return Array.from({length:12}, (_, i) => {
   const r = mockRoutines[i % 3];
   if (!r) throw new Error('Ficha indisponível');
-  const start = new Date(now); start.setDate(start.getDate() - (42 - i * 3)); start.setHours(18, 15, 0, 0);
+  const start = new Date(now); start.setDate(start.getDate() - (58 - i * 5)); start.setHours(18, 15, 0, 0);
   return {id:`history-${i}`,name:r.name,startedAt:start.getTime(),endedAt:start.getTime()+(42+i%4*3)*60000,notes:'',exercises:r.exercises.map(e=>({exerciseId:e.exerciseId,restSeconds:e.restSeconds,notes:'',skipped:false,sets:e.sets.map((s,j)=>({type:s.type,kg:Math.max(0,s.targetKg-(3-Math.floor(i/3))*2.5),reps:10-(j%3),done:true}))}))};
  });
 }

@@ -35,3 +35,5 @@ use the editor.
 - Use a hydration-safe Zustand store with deferred localStorage restoration for this frontend-only phase; no backend connection is needed.
 - Centralize Portuguese interface copy in `src/i18n/pt-BR.ts` and visual tokens in `src/styles.css` to keep the app consistent.
 - Register the generated offline worker only through the guarded PWA module; previews must never cache the application shell.
+
+- Validate imported local backups with the shared schema before replacing state; malformed data must never overwrite a usable history.
