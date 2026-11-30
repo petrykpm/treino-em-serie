@@ -37,3 +37,6 @@ use the editor.
 - Register the generated offline worker only through the guarded PWA module; previews must never cache the application shell.
 
 - Validate imported local backups with the shared schema before replacing state; malformed data must never overwrite a usable history.
+
+- Keep decimal entry in the shared numeric-input component; retaining the edit draft lets Portuguese commas be typed without losing intermediate input.
+- Emit generated PWA assets to the host's client output directory; root build output also contains server files and must not be precached.

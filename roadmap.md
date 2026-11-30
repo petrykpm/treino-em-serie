@@ -1,6 +1,7 @@
 # Treino
-- [ ] Definir tema, navegação e dados mock em português.
-- [ ] Implementar registro de séries, descanso, conclusão e persistência local.
-- [ ] Implementar fichas, histórico, progresso e perfil.
-- [ ] Preparar instalação, offline e ícones.
-- [ ] Testar regras, fluxo completo e telas de celular.
+- [x] Definir tema, navegação e dados mock em português.
+- [x] Implementar registro de séries, descanso, conclusão e persistência local.
+- [x] Implementar fichas, histórico, progresso e perfil.
+- [x] Preparar instalação, offline e ícones com proteção para a prévia.
+- [x] Testar regras e fluxo completo: 20 testes passaram; registro, recarregamento, histórico, ficha nova, exportação/importação e 320/480/1280px conferidos.
+- [ ] Verificar instalação e abertura offline no endereço publicado — depende da publicação; a prévia não registra o serviço offline.
