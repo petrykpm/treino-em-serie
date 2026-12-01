@@ -54,6 +54,9 @@
     border-color: var(--border);
     letter-spacing: 0;
   }
+  html {
+    overscroll-behavior: none;
+  }
   body {
     margin: 0;
     background: var(--surround);
@@ -61,6 +64,7 @@
     font-family: var(--font-sans);
     font-size: 16px;
     overscroll-behavior: none;
+    font-variant-numeric: tabular-nums;
     touch-action: manipulation;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
