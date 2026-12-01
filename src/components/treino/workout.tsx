@@ -30,12 +30,66 @@ import {
   Dumbbell,
   Trophy,
   X,
+  Minus,
+  Sun,
 } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { useTreino } from "@/lib/repo";
 import { pt, clock, number, loadLabel } from "@/i18n/pt-BR";
 import { completedSets, workoutVolume, restRemaining, records } from "@/lib/workout";
-import type { WorkoutExercise, SetType } from "@/lib/types";
+import type { WorkoutExercise, SetType, WorkoutSet } from "@/lib/types";
+function SwipeRow({
+  children,
+  className,
+  onDelete,
+}: {
+  children: React.ReactNode;
+  className: string;
+  onDelete: () => void;
+}) {
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const [dx, setDx] = useState(0);
+  const swiping = useRef(false);
+  return (
+    <div className="swipe-wrap">
+      <div className="swipe-delete" aria-hidden>
+        <Trash2 size={18} />
+      </div>
+      <div
+        className={className}
+        style={{ transform: `translateX(${dx}px)`, transition: dx ? "none" : "transform 180ms" }}
+        onPointerDown={(e) => {
+          start.current = { x: e.clientX, y: e.clientY };
+          swiping.current = false;
+        }}
+        onPointerMove={(e) => {
+          if (!start.current) return;
+          const x = e.clientX - start.current.x;
+          const y = e.clientY - start.current.y;
+          if (!swiping.current && Math.abs(x) > 12 && Math.abs(x) > Math.abs(y)) {
+            swiping.current = true;
+            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+          }
+          if (swiping.current) setDx(Math.min(0, x));
+        }}
+        onPointerUp={() => {
+          if (swiping.current && dx < -90) onDelete();
+          start.current = null;
+          swiping.current = false;
+          setDx(0);
+        }}
+        onPointerCancel={() => {
+          start.current = null;
+          swiping.current = false;
+          setDx(0);
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
 import { Sheet, Library, Empty } from "./common";
 import { useNow } from "./shell";
 import { NumericInput } from "./number-input";
@@ -44,8 +98,12 @@ function ExerciseCard({
   onOptions,
   onType,
   onRest,
+  onRemoveSet,
+  onWarn,
 }: {
   entry: WorkoutExercise;
+  onRemoveSet: (index: number) => void;
+  onWarn: (message: string) => void;
   onOptions: () => void;
   onType: (index: number) => void;
   onRest: () => void;
@@ -108,7 +166,11 @@ function ExerciseCard({
             </span>
           </div>
           {entry.sets.map((s, i) => (
-            <div className={`series-row ${s.done ? "completed" : ""}`} key={i}>
+            <SwipeRow
+              className={`series-row ${s.done ? "completed" : ""}`}
+              key={`${i}-${entry.sets.length}`}
+              onDelete={() => onRemoveSet(i)}
+            >
               <Button
                 variant="ghost"
                 className="set-number"
@@ -123,17 +185,47 @@ function ExerciseCard({
                       ? "D"
                       : "F"}
               </Button>
-              <span className="previous">
-                {previous?.sets[i]
-                  ? `${number((previous.sets[i]?.kg ?? 0) * factor, 1)} × ${previous.sets[i]?.reps}`
-                  : pt.noPrevious}
-              </span>
-              <NumericInput
-                decimal
-                value={s.kg * factor}
-                label={`${pt.load} ${pt.set.toLowerCase()} ${i + 1}: ${exercise?.name}`}
-                onChange={(v) => setValue(entry.exerciseId, i, { kg: v / factor })}
-              />
+              {previous?.sets[i] ? (
+                <button
+                  type="button"
+                  className="previous"
+                  aria-label={`${pt.copyPrevious} ${i + 1}: ${exercise?.name}`}
+                  onClick={() => {
+                    const p = previous.sets[i];
+                    if (p) setValue(entry.exerciseId, i, { kg: p.kg, reps: p.reps });
+                  }}
+                >
+                  {`${number(previous.sets[i]!.kg * factor, 1)} ${settings.unit} × ${previous.sets[i]!.reps}`}
+                </button>
+              ) : (
+                <span className="previous">{pt.noPrevious}</span>
+              )}
+              <div className="load-cell">
+                <button
+                  type="button"
+                  className="step-btn"
+                  aria-label={`${pt.decreaseLoad} ${i + 1}: ${exercise?.name}`}
+                  onClick={() =>
+                    setValue(entry.exerciseId, i, { kg: Math.max(0, s.kg - 2.5 / factor) })
+                  }
+                >
+                  <Minus size={14} />
+                </button>
+                <NumericInput
+                  decimal
+                  value={s.kg * factor}
+                  label={`${pt.load} ${pt.set.toLowerCase()} ${i + 1}: ${exercise?.name}`}
+                  onChange={(v) => setValue(entry.exerciseId, i, { kg: v / factor })}
+                />
+                <button
+                  type="button"
+                  className="step-btn"
+                  aria-label={`${pt.increaseLoad} ${i + 1}: ${exercise?.name}`}
+                  onClick={() => setValue(entry.exerciseId, i, { kg: s.kg + 2.5 / factor })}
+                >
+                  <Plus size={14} />
+                </button>
+              </div>
               <NumericInput
                 value={s.reps}
                 label={`${pt.reps} ${pt.set.toLowerCase()} ${i + 1}: ${exercise?.name}`}
@@ -144,11 +236,17 @@ function ExerciseCard({
                 className={`set-check ${s.done ? "is-done" : ""}`}
                 aria-label={`${s.done ? pt.undoSet : pt.completeSet} ${i + 1}: ${exercise?.name}`}
                 aria-pressed={s.done}
-                onClick={() => toggleSet(entry.exerciseId, i)}
+                onClick={() => {
+                  if (!s.done && s.reps <= 0 && exercise?.trackingType !== "duration") {
+                    onWarn(pt.zeroReps);
+                    return;
+                  }
+                  toggleSet(entry.exerciseId, i);
+                }}
               >
                 <Check />
               </Button>
-            </div>
+            </SwipeRow>
           ))}
           <Button
             variant="ghost"
@@ -216,6 +314,16 @@ export function WorkoutScreen() {
   const [finishOpen, setFinishOpen] = useState(false);
   const [abandon, setAbandon] = useState(false);
   const [flash, setFlash] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [toast, setToast] = useState<{
+    message: string;
+    undo?: { id: string; index: number; set: WorkoutSet };
+  } | null>(null);
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 4000);
+    return () => clearTimeout(t);
+  }, [toast]);
   const beeped = useRef<number | null>(null);
   const audio = useRef<AudioContext | null>(null);
   const sensors = useSensors(
@@ -289,6 +397,28 @@ export function WorkoutScreen() {
       </div>
     );
   const optionExercise = active.exercises.find((e) => e.exerciseId === options);
+  const totalSets = active.exercises.reduce((n, e) => n + (e.skipped ? 0 : e.sets.length), 0);
+  const removeSet = (id: string, index: number) => {
+    const entry = active.exercises.find((e) => e.exerciseId === id);
+    const set = entry?.sets[index];
+    if (!set) return;
+    updateExercise(id, { sets: entry.sets.filter((_, i) => i !== index) });
+    setToast({ message: pt.setRemoved, undo: { id, index, set } });
+  };
+  const undoRemove = () => {
+    const u = toast?.undo;
+    const current = useTreino.getState().active;
+    if (!u || !current) return;
+    useTreino.getState().updateActive({
+      ...current,
+      exercises: current.exercises.map((e) =>
+        e.exerciseId === u.id
+          ? { ...e, sets: [...e.sets.slice(0, u.index), u.set, ...e.sets.slice(u.index)] }
+          : e,
+      ),
+    });
+    setToast(null);
+  };
   return (
     <div
       className="workout-page"
@@ -310,35 +440,34 @@ export function WorkoutScreen() {
         >
           <ChevronDown />
         </Button>
-        <div className="row-main">
-          <h1>{active.name}</h1>
-          <p>
-            {clock(now ? Math.floor((now - active.startedAt) / 1000) : 0)} · {pt.active}
-          </p>
+        <div className="row-main workout-stats">
+          <span className="workout-clock" aria-label={pt.active}>
+            {clock(now ? Math.floor((now - active.startedAt) / 1000) : 0)}
+          </span>
+          <span>
+            {pt.setsShort} <strong>{completedSets(active)}/{totalSets}</strong>
+          </span>
+          <span>
+            {pt.volumeShort}{" "}
+            <strong>
+              {number(workoutVolume(active) * (settings.unit === "lb" ? 2.2046226218 : 1))}{" "}
+              {settings.unit}
+            </strong>
+          </span>
         </div>
         <Button
           variant="ghost"
           size="icon"
-          aria-label={pt.abandon}
-          onClick={() => setAbandon(true)}
+          aria-label={pt.workoutMenu}
+          onClick={() => setMenu(true)}
         >
           <MoreHorizontal />
         </Button>
+        <Button size="sm" onClick={() => setFinishOpen(true)}>
+          {pt.finishShort}
+        </Button>
       </header>
-      <div className="workout-summary">
-        <span>
-          <strong>
-            {number(workoutVolume(active) * (settings.unit === "lb" ? 2.2046226218 : 1))}
-          </strong>{" "}
-          {settings.unit}
-        </span>
-        <span>
-          <strong>{completedSets(active)}</strong> {pt.completedSets.toLowerCase()}
-        </span>
-        <span>
-          <strong>{active.exercises.length}</strong> {pt.exercises}
-        </span>
-      </div>
+      <h1 className="workout-title">{active.name}</h1>
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
@@ -362,12 +491,14 @@ export function WorkoutScreen() {
               onOptions={() => setOptions(e.exerciseId)}
               onType={(i) => setType({ id: e.exerciseId, index: i })}
               onRest={() => setRestId(e.exerciseId)}
+              onRemoveSet={(i) => removeSet(e.exerciseId, i)}
+              onWarn={(message) => setToast({ message })}
             />
           ))}
         </SortableContext>
       </DndContext>
       {!active.exercises.length && (
-        <Empty title={pt.addExercise} description={pt.emptyRoutinesText} />
+        <Empty title={pt.firstExercise} description={pt.firstExerciseText} />
       )}
       <Button
         variant="outline"
@@ -709,6 +840,38 @@ export function WorkoutScreen() {
         >
           <Check />
           {pt.finishConfirm}
+        </Button>
+      </Sheet>
+      {toast && (
+        <div role="status" className="toast workout-toast">
+          <span>{toast.message}</span>
+          {toast.undo && (
+            <Button variant="ghost" size="sm" className="text-primary" onClick={undoRemove}>
+              {pt.undo}
+            </Button>
+          )}
+        </div>
+      )}
+      <Sheet open={menu} onClose={() => setMenu(false)} title={pt.workoutMenu}>
+        <label className="option-row flex items-center gap-3 py-3">
+          <Sun size={18} />
+          <span className="flex-1">{pt.keepScreen}</span>
+          <Switch
+            checked={settings.wakeLock}
+            onCheckedChange={(v) => save({ settings: { ...settings, wakeLock: v } })}
+            aria-label={pt.keepScreen}
+          />
+        </label>
+        <Button
+          variant="ghost"
+          className="option-row text-destructive"
+          onClick={() => {
+            setMenu(false);
+            setAbandon(true);
+          }}
+        >
+          <Trash2 />
+          {pt.abandon}
         </Button>
       </Sheet>
       <Sheet

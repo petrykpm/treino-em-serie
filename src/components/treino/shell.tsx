@@ -40,7 +40,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     store.hydrate();
     void setupOffline().catch(() => {});
   }, []);
-  const training = pathname === "/treino";
+  const training = pathname === "/treino/ativo";
   return (
     <div className="app-frame">
       {!training && (
@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {!training && (
         <>
           {store.active && (
-            <Link to="/treino" className="mini-bar">
+            <Link to="/treino/ativo" className="mini-bar">
               <Play fill="currentColor" />
               <span>
                 {pt.active} · {clock(now ? Math.floor((now - store.active.startedAt) / 1000) : 0)}

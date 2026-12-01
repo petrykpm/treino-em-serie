@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { WorkoutScreen } from "@/components/treino/workout";
-export const Route = createFileRoute("/treino")({
+export const Route = createFileRoute("/treino/ativo")({
   head: () => ({
     meta: [
       { title: "Treino em andamento — Treino" },

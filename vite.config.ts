@@ -38,7 +38,7 @@ export default defineConfig({
               urlPattern: ({ request, url }) =>
                 (request.mode === "navigate" ||
                   (request.headers.get("Accept") === "text/html" &&
-                    ["/", "/treinos", "/historico", "/progresso", "/perfil", "/treino"].includes(
+                    ["/", "/treinos", "/historico", "/progresso", "/perfil", "/treino/ativo"].includes(
                       url.pathname,
                     ))) &&
                 !url.pathname.startsWith("/~oauth") &&

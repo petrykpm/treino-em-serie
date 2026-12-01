@@ -30,7 +30,7 @@ export async function setupOffline() {
   const warmShell = async () => {
     if (!navigator.serviceWorker.controller) return;
     await Promise.allSettled(
-      ["/", "/treinos", "/historico", "/progresso", "/perfil", "/treino"].map((path) =>
+      ["/", "/treinos", "/historico", "/progresso", "/perfil", "/treino/ativo"].map((path) =>
         fetch(path, { headers: { Accept: "text/html" } }),
       ),
     );

@@ -304,6 +304,6 @@ export function useStartWorkout() {
   const start = useTreino((s) => s.start);
   return (routine: Routine) => {
     start(routine);
-    void navigate({ to: "/treino" });
+    void navigate({ to: "/treino/ativo" });
   };
 }

@@ -24,7 +24,14 @@ export function records(history: Workout[], exerciseId: string) {
     volume: Math.max(0, ...sets.map((s) => s.kg * s.reps)),
   };
 }
-export function fromRoutine(r: Routine, now = Date.now()): Workout {
+/** Builds a workout from a routine, pre-filling load/reps from the latest session of each exercise. */
+export function fromRoutine(r: Routine, now = Date.now(), history: Workout[] = []): Workout {
+  const latest = (id: string) =>
+    history
+      .slice()
+      .sort((a, b) => b.startedAt - a.startedAt)
+      .find((w) => w.exercises.some((e) => e.exerciseId === id))
+      ?.exercises.find((e) => e.exerciseId === id);
   return {
     id: crypto.randomUUID(),
     name: r.name,
@@ -36,7 +43,15 @@ export function fromRoutine(r: Routine, now = Date.now()): Workout {
       notes: "",
       skipped: false,
       ...(e.supersetGroup ? { supersetGroup: e.supersetGroup } : {}),
-      sets: e.sets.map((s) => ({ type: s.type, kg: s.targetKg, reps: s.repsMax, done: false })),
+      sets: e.sets.map((s, i) => {
+        const prev = latest(e.exerciseId)?.sets[i];
+        return {
+          type: s.type,
+          kg: prev ? prev.kg : s.targetKg,
+          reps: prev ? prev.reps : s.repsMax,
+          done: false,
+        };
+      }),
     })),
   };
 }

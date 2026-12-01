@@ -858,7 +858,7 @@
 .series-header,
 .series-row {
   display: grid;
-  grid-template-columns: 40px minmax(45px, 1fr) minmax(64px, 1fr) minmax(54px, 0.8fr) 56px;
+  grid-template-columns: 34px minmax(44px, 0.9fr) minmax(118px, 1.7fr) minmax(46px, 0.7fr) 56px;
   gap: 8px;
   align-items: center;
 }
@@ -1046,7 +1046,7 @@
 }
 @keyframes set-pop {
   50% {
-    transform: scale(0.9);
+    transform: scale(1.18);
   }
 }
 @keyframes skeleton-pulse {
@@ -1074,7 +1074,7 @@
   .series-header,
   .series-row {
     gap: 6px;
-    grid-template-columns: 32px minmax(35px, 1fr) minmax(55px, 1fr) minmax(45px, 0.8fr) 56px;
+    grid-template-columns: 28px minmax(38px, 0.8fr) minmax(108px, 1.7fr) minmax(42px, 0.7fr) 56px;
   }
   .stat-value {
     font-size: 20px;
@@ -1095,4 +1095,83 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.workout-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.workout-stats strong {
+  color: var(--foreground);
+  font-size: 13px;
+}
+.workout-clock {
+  font-size: 20px;
+  font-weight: 750;
+  color: var(--primary);
+}
+.workout-title {
+  font-size: 22px;
+  padding: 18px 3px 14px;
+}
+.swipe-wrap {
+  position: relative;
+  margin-bottom: 9px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.swipe-wrap .series-row {
+  margin-bottom: 0;
+  background: var(--card);
+  position: relative;
+  touch-action: pan-y;
+}
+.swipe-delete {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 20px;
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+}
+button.previous {
+  background: none;
+  border: 0;
+  min-height: 48px;
+  padding: 0;
+  cursor: pointer;
+}
+.load-cell {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+.step-btn {
+  flex: none;
+  width: 28px;
+  height: 48px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+.workout-toast {
+  top: auto;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.set-check.is-done {
+  background: var(--primary);
+  color: var(--primary-foreground);
 }

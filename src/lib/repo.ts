@@ -91,7 +91,7 @@ export const useTreino = create<Store>((set, get) => ({
   },
   start: (r) => {
     if (get().active) return;
-    get().save({ active: fromRoutine(r), restEnd: null });
+    get().save({ active: fromRoutine(r, Date.now(), get().history), restEnd: null });
   },
   updateActive: (active) => get().save({ active }),
   setValue: (id, index, patch) => {

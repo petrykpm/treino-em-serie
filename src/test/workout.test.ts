@@ -138,3 +138,18 @@ describe("Persistência local", () => {
     expect(localStorage.getItem("treino-local-v1")).toBe("invalid");
   });
 });
+
+describe("fromRoutine prefill", () => {
+  it("pré-preenche carga e reps da última sessão", async () => {
+    const { fromRoutine } = await import("@/lib/workout");
+    const routine = {
+      id: "b", name: "Treino B", focus: "",
+      exercises: [{ exerciseId: "puxada", restSeconds: 90, sets: [{ type: "normal" as const, repsMin: 8, repsMax: 12, targetKg: 50 }] }],
+    };
+    const last = { id: "w", name: "B", startedAt: 1, endedAt: 2, notes: "",
+      exercises: [{ exerciseId: "puxada", restSeconds: 90, notes: "", skipped: false, sets: [{ type: "normal" as const, kg: 60, reps: 10, done: true }] }] };
+    const w = fromRoutine(routine, 10, [last]);
+    expect(w.exercises[0]?.sets[0]).toMatchObject({ kg: 60, reps: 10, done: false });
+    expect(fromRoutine(routine, 10, []).exercises[0]?.sets[0]).toMatchObject({ kg: 50, reps: 12 });
+  });
+});
