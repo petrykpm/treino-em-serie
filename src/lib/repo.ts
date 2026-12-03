@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { backupSchema } from "./backup";
 import { mockExercises, mockRoutines, mockPlan, makeMockHistory } from "@/data/mock";
-import { fromRoutine, completedSets } from "./workout";
+import { fromRoutine, completedSets, applyLoads } from "./workout";
 import type { Workout, Exercise, Routine, Plan, Settings, WorkoutSet } from "./types";
 const KEY = "treino-local-v1";
 export interface LocalData {
@@ -13,6 +13,12 @@ export interface LocalData {
   restEnd: number | null;
   settings: Settings;
 }
+export interface FinishEdit {
+  name?: string;
+  durationMin?: number;
+  notes?: string;
+  updateRoutine?: boolean;
+}
 interface Store extends LocalData {
   hydrated: boolean;
   error: string | null;
@@ -21,7 +27,7 @@ interface Store extends LocalData {
   start: (routine: Routine) => void;
   setValue: (exerciseId: string, index: number, patch: Partial<WorkoutSet>) => void;
   toggleSet: (exerciseId: string, index: number) => void;
-  finish: () => boolean;
+  finish: (edit?: FinishEdit) => string | null;
   discard: () => void;
   updateActive: (workout: Workout) => void;
   reset: () => void;
@@ -122,19 +128,33 @@ export const useTreino = create<Store>((set, get) => ({
         : undefined;
       s.save({
         restEnd:
-          partner?.sets[index]?.done === false ? null : Date.now() + exercise.restSeconds * 1000,
+          partner?.sets[index]?.done === false || exercise.restSeconds <= 0
+            ? null
+            : Date.now() + exercise.restSeconds * 1000,
       });
     }
   },
-  finish: () => {
+  finish: (edit = {}) => {
     const s = get();
-    if (!s.active || completedSets(s.active) === 0) return false;
+    if (!s.active || completedSets(s.active) === 0) return null;
+    const a = s.active;
+    const endedAt =
+      edit.durationMin && edit.durationMin > 0 ? a.startedAt + edit.durationMin * 60000 : Date.now();
+    const done: Workout = {
+      ...a,
+      name: edit.name?.trim() || a.name,
+      notes: edit.notes ?? a.notes,
+      endedAt,
+    };
     s.save({
-      history: [...s.history, { ...s.active, endedAt: Date.now() }],
+      history: [...s.history, done],
+      routines: edit.updateRoutine
+        ? s.routines.map((r) => (r.name === a.name ? applyLoads(r, done) : r))
+        : s.routines,
       active: null,
       restEnd: null,
     });
-    return true;
+    return done.id;
   },
   discard: () => get().save({ active: null, restEnd: null }),
   reset: () =>

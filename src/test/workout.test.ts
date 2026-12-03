@@ -89,7 +89,7 @@ describe("Persistência local", () => {
     const s = useTreino.getState();
     s.start(r);
     s.toggleSet("supino", 0);
-    expect(s.finish()).toBe(true);
+    expect(s.finish()).toBeTruthy();
     useTreino.getState().hydrate();
     expect(useTreino.getState().history).toHaveLength(13);
     expect(useTreino.getState().active).toBeNull();
@@ -98,7 +98,7 @@ describe("Persistência local", () => {
     const r = mockRoutines[0];
     if (!r) throw new Error("Ficha ausente");
     useTreino.getState().start(r);
-    expect(useTreino.getState().finish()).toBe(false);
+    expect(useTreino.getState().finish()).toBeNull();
     expect(useTreino.getState().active?.name).toBe("Treino A");
   });
   it("mantém kg como unidade padrão", () => expect(useTreino.getState().settings.unit).toBe("kg"));
@@ -151,5 +151,32 @@ describe("fromRoutine prefill", () => {
     const w = fromRoutine(routine, 10, [last]);
     expect(w.exercises[0]?.sets[0]).toMatchObject({ kg: 60, reps: 10, done: false });
     expect(fromRoutine(routine, 10, []).exercises[0]?.sets[0]).toMatchObject({ kg: 50, reps: 12 });
+  });
+});
+
+describe("Recordes e resumo", () => {
+  const mk = (id: string, kg: number, reps: number): Workout => ({
+    id, name: "Treino B", startedAt: 1, endedAt: 2, notes: "",
+    exercises: [{ exerciseId: "puxada", restSeconds: 90, notes: "", skipped: false,
+      sets: [{ type: "normal", kg, reps, done: true }, { type: "warmup", kg: 200, reps: 5, done: true }] }],
+  });
+  it("detecta PR de carga, e1RM e volume ignorando aquecimento", async () => {
+    const { sessionRecords } = await import("@/lib/workout");
+    const kinds = sessionRecords([mk("a", 60, 10)], mk("b", 65, 10)).map((r) => r.kind);
+    expect(kinds).toEqual(["load", "e1rm", "volume"]);
+  });
+  it("não marca PR sem superar o histórico", async () => {
+    const { sessionRecords } = await import("@/lib/workout");
+    expect(sessionRecords([mk("a", 60, 10)], mk("b", 60, 10))).toEqual([]);
+  });
+  it("não marca PR na primeira vez do exercício", async () => {
+    const { sessionRecords } = await import("@/lib/workout");
+    expect(sessionRecords([], mk("b", 60, 10))).toEqual([]);
+  });
+  it("atualiza a ficha com as cargas de hoje", async () => {
+    const { applyLoads } = await import("@/lib/workout");
+    const r = { id: "b", name: "Treino B", focus: "", exercises: [{ exerciseId: "puxada", restSeconds: 90,
+      sets: [{ type: "normal" as const, repsMin: 8, repsMax: 12, targetKg: 50 }] }] };
+    expect(applyLoads(r, mk("b", 62.5, 10)).exercises[0]?.sets[0]?.targetKg).toBe(62.5);
   });
 });

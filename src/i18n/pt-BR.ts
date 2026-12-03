@@ -1,5 +1,22 @@
 export const pt = {
   save: "Salvar alterações",
+  skip: "Pular",
+  expandRest: "Abrir descanso",
+  restOff: "Desligado",
+  summaryTitle: "Resumo do treino",
+  updateRoutineQuestion: "Atualizar a ficha com as cargas de hoje?",
+  updateRoutineText: "As próximas sessões começam com as cargas que você usou hoje.",
+  updateRoutine: "Atualizar",
+  keepRoutine: "Manter",
+  workoutNumber: (n: number) => `Treino #${n} concluído`,
+  weekStreak: "Sequência semanal",
+  weekOf: (done: number, goal: number) => `${done}/${goal} treinos da semana`,
+  sessionRecords: "Recordes (PR) da sessão",
+  noRecords: "Nenhum recorde hoje. Constância também é evolução.",
+  share: "Compartilhar",
+  copied: "Texto copiado. É só colar no WhatsApp.",
+  copyFailed: "Não foi possível copiar o texto.",
+  backHome: "Voltar ao início",
   restDay: "Descanso",
   schedule: "Dias da semana",
   pair: "Combinar com exercício",
@@ -169,3 +186,7 @@ export const clock = (seconds: number) =>
     .padStart(2, "0")}`;
 export const loadLabel = (kg: number, unit: "kg" | "lb") =>
   `${number(unit === "lb" ? kg * 2.2046226218 : kg, 1)} ${unit}`;
+export const clockShort = (seconds: number) => {
+  const v = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(v / 60)}:${(v % 60).toString().padStart(2, "0")}`;
+};

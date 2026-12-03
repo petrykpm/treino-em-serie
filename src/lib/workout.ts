@@ -74,3 +74,47 @@ export function nextRoutine(
   const index = routines.findIndex((r) => r.name === last?.name);
   return routines[(index + 1) % routines.length];
 }
+export type RecordKind = "load" | "e1rm" | "volume";
+export interface SessionRecord {
+  exerciseId: string;
+  kind: RecordKind;
+  value: number;
+}
+/** PRs beaten in `workout` versus earlier `history` (warm-up ignored; e1RM only up to 12 reps). */
+export function sessionRecords(history: Workout[], workout: Workout): SessionRecord[] {
+  const out: SessionRecord[] = [];
+  for (const e of workout.exercises) {
+    const before = history.filter((w) => w.id !== workout.id);
+    if (!before.some((w) => w.exercises.some((x) => x.exerciseId === e.exerciseId))) continue;
+    const prev = records(before, e.exerciseId);
+    const now = records([{ ...workout, exercises: [e] }], e.exerciseId);
+    (["load", "e1rm", "volume"] as const).forEach((kind) => {
+      if (now[kind] > 0 && now[kind] > prev[kind] + 1e-9)
+        out.push({ exerciseId: e.exerciseId, kind, value: now[kind] });
+    });
+  }
+  return out;
+}
+/** Finished workouts in the current week (Monday start). */
+export function weekCount(history: Workout[], now = Date.now()) {
+  const d = new Date(now);
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return history.filter((w) => w.endedAt && w.startedAt >= d.getTime()).length;
+}
+/** Routine copy with target loads taken from today's completed sets. */
+export function applyLoads(r: Routine, w: Workout): Routine {
+  return {
+    ...r,
+    exercises: r.exercises.map((re) => {
+      const done = w.exercises.find((e) => e.exerciseId === re.exerciseId);
+      return {
+        ...re,
+        sets: re.sets.map((s, i) => {
+          const d = done?.sets[i];
+          return d?.done ? { ...s, targetKg: d.kg } : s;
+        }),
+      };
+    }),
+  };
+}

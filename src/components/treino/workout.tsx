@@ -36,7 +36,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { useTreino } from "@/lib/repo";
-import { pt, clock, number, loadLabel } from "@/i18n/pt-BR";
+import { pt, clock, clockShort, number } from "@/i18n/pt-BR";
 import { completedSets, workoutVolume, restRemaining, records } from "@/lib/workout";
 import type { WorkoutExercise, SetType, WorkoutSet } from "@/lib/types";
 function SwipeRow({
@@ -315,6 +315,12 @@ export function WorkoutScreen() {
   const [abandon, setAbandon] = useState(false);
   const [flash, setFlash] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [restOpen, setRestOpen] = useState(false);
+  const [, setWake] = useState(0);
+  const restTotal = useRef(90);
+  const lastEnd = useRef<number | null>(null);
+  const [summary, setSummary] = useState({ name: "", minutes: 0, notes: "" });
+  const [askRoutine, setAskRoutine] = useState(false);
   const [toast, setToast] = useState<{
     message: string;
     undo?: { id: string; index: number; set: WorkoutSet };
@@ -331,12 +337,26 @@ export function WorkoutScreen() {
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
   const remaining = restRemaining(restEnd, Math.max(now, Date.now()));
+  if (restEnd && lastEnd.current === null)
+    restTotal.current = Math.max(1, Math.ceil((restEnd - Date.now()) / 1000));
+  lastEnd.current = restEnd;
+  useEffect(() => {
+    const onVis = () => setWake((n) => n + 1);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+  const adjustRest = (delta: number) => {
+    if (!restEnd) return;
+    const next = Math.max(Date.now() + 1000, restEnd + delta * 1000);
+    restTotal.current = Math.max(1, restTotal.current + delta);
+    save({ restEnd: next });
+  };
   useEffect(() => {
     if (!restEnd || !now || remaining > 0 || beeped.current === restEnd) return;
     beeped.current = restEnd;
     setFlash(true);
     save({ restEnd: null });
-    if (settings.vibration) navigator.vibrate?.([150, 80, 150]);
+    if (settings.vibration) navigator.vibrate?.([200, 100, 200]);
     if (settings.sound) {
       try {
         const context = audio.current ?? new AudioContext();
@@ -405,6 +425,27 @@ export function WorkoutScreen() {
     updateExercise(id, { sets: entry.sets.filter((_, i) => i !== index) });
     setToast({ message: pt.setRemoved, undo: { id, index, set } });
   };
+  const openFinish = () => {
+    setSummary({
+      name: active.name,
+      minutes: Math.max(1, Math.round((Date.now() - active.startedAt) / 60000)),
+      notes: active.notes,
+    });
+    setAskRoutine(false);
+    setFinishOpen(true);
+  };
+  const complete = (updateRoutine: boolean) => {
+    const id = finish({
+      name: summary.name,
+      durationMin: summary.minutes,
+      notes: summary.notes,
+      updateRoutine,
+    });
+    if (id) {
+      setFinishOpen(false);
+      void navigate({ to: "/treino/concluido" });
+    }
+  };
   const undoRemove = () => {
     const u = toast?.undo;
     const current = useTreino.getState().active;
@@ -463,7 +504,7 @@ export function WorkoutScreen() {
         >
           <MoreHorizontal />
         </Button>
-        <Button size="sm" onClick={() => setFinishOpen(true)}>
+        <Button size="sm" onClick={openFinish}>
           {pt.finishShort}
         </Button>
       </header>
@@ -520,32 +561,36 @@ export function WorkoutScreen() {
         placeholder={pt.notesPlaceholder}
         onChange={(e) => updateActive({ ...active, notes: e.target.value })}
       />
-      <div className={`workout-bottom ${flash ? "rest-flash" : ""}`}>
+      <div className="workout-bottom">
         {(restEnd || flash) && (
-          <div className="rest-bar" role="status">
-            <Clock size={20} className="text-primary" />
-            <div className="row-main">
-              <div className="rest-label">{flash ? pt.restOver : pt.rest}</div>
-              <div className="rest-time">{clock(remaining)}</div>
-            </div>
-            <Button
-              variant="secondary"
-              onClick={() => save({ restEnd: Math.max(Date.now(), restEnd ?? Date.now()) + 30000 })}
-              aria-label={pt.plusRest}
+          <div className={`rest-float ${flash ? "rest-flash" : ""}`} role="status">
+            <button
+              type="button"
+              className="rest-float-main"
+              aria-label={pt.expandRest}
+              onClick={() => restEnd && setRestOpen(true)}
             >
-              {pt.plusThirty}
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={pt.skipRest}
-              onClick={() => save({ restEnd: null })}
-            >
-              <SkipForward />
-            </Button>
+              <span className="rest-time">{flash ? pt.restOver : clockShort(remaining)}</span>
+              <span className="rest-progress">
+                <span style={{ width: `${restEnd ? (remaining / restTotal.current) * 100 : 0}%` }} />
+              </span>
+            </button>
+            {restEnd && (
+              <>
+                <Button variant="secondary" size="sm" onClick={() => adjustRest(-15)}>
+                  −15s
+                </Button>
+                <Button variant="secondary" size="sm" onClick={() => adjustRest(15)}>
+                  +15s
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => save({ restEnd: null })}>
+                  {pt.skip}
+                </Button>
+              </>
+            )}
           </div>
         )}
-        <Button size="lg" className="primary-action" onClick={() => setFinishOpen(true)}>
+        <Button size="lg" className="primary-action" onClick={openFinish}>
           <Check />
           {pt.finish}
         </Button>
@@ -793,54 +838,126 @@ export function WorkoutScreen() {
         </Button>
       </Sheet>
       <Sheet open={!!restId} onClose={() => setRestId(null)} title={pt.restAdjustment}>
-        {[30, 60, 90, 120, 180].map((seconds) => (
-          <Button
-            key={seconds}
-            variant="ghost"
-            className="option-row"
-            onClick={() => {
-              if (restId) updateExercise(restId, { restSeconds: seconds });
-              setRestId(null);
-            }}
-          >
-            <Clock />
-            {clock(seconds)}
-          </Button>
-        ))}
+        <div className="chip-row">
+          {[60, 90, 120, 180, 0].map((seconds) => (
+            <Button
+              key={seconds}
+              variant={
+                active.exercises.find((e) => e.exerciseId === restId)?.restSeconds === seconds
+                  ? "default"
+                  : "secondary"
+              }
+              className="chip"
+              onClick={() => {
+                if (restId) updateExercise(restId, { restSeconds: seconds });
+                setRestId(null);
+              }}
+            >
+              {seconds ? `${seconds} s` : pt.restOff}
+            </Button>
+          ))}
+        </div>
+      </Sheet>
+      <Sheet open={restOpen && !!restEnd} onClose={() => setRestOpen(false)} title={pt.rest}>
+        <div className="rest-big">
+          <div className="rest-big-time">{clockShort(remaining)}</div>
+          <span className="rest-progress big">
+            <span style={{ width: `${(remaining / restTotal.current) * 100}%` }} />
+          </span>
+          <div className="grid grid-cols-3 gap-3">
+            <Button variant="secondary" size="lg" onClick={() => adjustRest(-15)}>
+              −15s
+            </Button>
+            <Button variant="secondary" size="lg" onClick={() => adjustRest(15)}>
+              +15s
+            </Button>
+            <Button
+              size="lg"
+              onClick={() => {
+                save({ restEnd: null });
+                setRestOpen(false);
+              }}
+            >
+              {pt.skip}
+            </Button>
+          </div>
+        </div>
       </Sheet>
       <Sheet
         open={finishOpen}
         onClose={() => setFinishOpen(false)}
-        title={pt.finishQuestion}
-        description={completedSets(active) ? pt.finishDescription : pt.finishEmpty}
+        title={askRoutine ? pt.updateRoutineQuestion : pt.summaryTitle}
+        description={
+          askRoutine
+            ? pt.updateRoutineText
+            : completedSets(active)
+              ? pt.finishDescription
+              : pt.finishEmpty
+        }
       >
-        <div className="stats-grid mb-6">
-          <div className="stat">
-            <div className="stat-value">{completedSets(active)}</div>
-            <div className="stat-label">{pt.completedSets}</div>
+        {askRoutine ? (
+          <div className="grid gap-3">
+            <Button className="primary-action" onClick={() => complete(true)}>
+              {pt.updateRoutine}
+            </Button>
+            <Button variant="secondary" size="lg" onClick={() => complete(false)}>
+              {pt.keepRoutine}
+            </Button>
           </div>
-          <div className="stat">
-            <div className="stat-value">{number(workoutVolume(active) / 1000, 1)}</div>
-            <div className="stat-label">{pt.volume} (mil kg)</div>
-          </div>
-          <div className="stat">
-            <div className="stat-value">{number(Math.floor((now - active.startedAt) / 60000))}</div>
-            <div className="stat-label">{pt.minutes}</div>
-          </div>
-        </div>
-        <Button
-          className="primary-action"
-          disabled={!completedSets(active)}
-          onClick={() => {
-            if (finish()) {
-              setFinishOpen(false);
-              void navigate({ to: "/historico" });
-            }
-          }}
-        >
-          <Check />
-          {pt.finishConfirm}
-        </Button>
+        ) : (
+          <>
+            <label className="field-label" htmlFor="sum-name">
+              {pt.routineName}
+            </label>
+            <input
+              id="sum-name"
+              className="field"
+              value={summary.name}
+              maxLength={80}
+              onChange={(e) => setSummary({ ...summary, name: e.target.value })}
+            />
+            <label className="field-label" htmlFor="sum-min">
+              {pt.duration} ({pt.minutes})
+            </label>
+            <NumericInput
+              value={summary.minutes}
+              label={`${pt.duration} (${pt.minutes})`}
+              onChange={(v) => setSummary({ ...summary, minutes: Math.round(v) })}
+            />
+            <div className="stats-grid my-5">
+              <div className="stat">
+                <div className="stat-value">{completedSets(active)}</div>
+                <div className="stat-label">{pt.completedSets}</div>
+              </div>
+              <div className="stat">
+                <div className="stat-value">{number(workoutVolume(active))}</div>
+                <div className="stat-label">{pt.volume} (kg)</div>
+              </div>
+            </div>
+            <label className="field-label" htmlFor="sum-notes">
+              {pt.notes}
+            </label>
+            <textarea
+              id="sum-notes"
+              className="field"
+              rows={2}
+              value={summary.notes}
+              placeholder={pt.notesPlaceholder}
+              onChange={(e) => setSummary({ ...summary, notes: e.target.value })}
+            />
+            <Button
+              className="primary-action mt-5"
+              disabled={!completedSets(active)}
+              onClick={() => {
+                if (store.routines.some((r) => r.name === active.name)) setAskRoutine(true);
+                else complete(false);
+              }}
+            >
+              <Check />
+              {pt.finishConfirm}
+            </Button>
+          </>
+        )}
       </Sheet>
       {toast && (
         <div role="status" className="toast workout-toast">
