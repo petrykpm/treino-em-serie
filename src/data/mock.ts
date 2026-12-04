@@ -120,3 +120,4 @@ export function makeMockHistory(now = Date.now()): Workout[] {
     };
   });
 }
+export const mockProfile = { name: "Petryk" };

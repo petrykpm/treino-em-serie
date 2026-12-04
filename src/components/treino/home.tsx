@@ -1,177 +1,112 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Play,
-  Plus,
-  Clock,
-  Dumbbell,
-  Check,
-  Layers,
-  Weight,
-  ChevronRight,
-} from "lucide-react";
+import { Play, Plus, Check, ChevronRight, Trophy, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { pt, dateLabel, number } from "@/i18n/pt-BR";
+import { pt, dateLabel, loadLabel } from "@/i18n/pt-BR";
 import { useTreino } from "@/lib/repo";
-import { nextRoutine, workoutVolume } from "@/lib/workout";
+import { nextRoutine, recentRecord } from "@/lib/workout";
+import { mockProfile } from "@/data/mock";
 import { useNow } from "./shell";
-import { Empty, HistoryCard, WorkoutDetail, useStartWorkout } from "./common";
+import { HistoryCard, WorkoutDetail, useStartWorkout } from "./common";
 import type { Workout } from "@/lib/types";
-import equipmentAsset from "@/assets/treino-equipment.asset.json";
+
+const FREE = { id: "free", name: pt.emptyWorkout, focus: "", exercises: [] };
+
 export function Home() {
-  const { routines, history, active, settings, plan } = useTreino();
+  const { routines, history, active, settings, plan, exercises } = useTreino();
   const now = useNow();
   const start = useStartWorkout();
   const [detail, setDetail] = useState<Workout | null>(null);
   const next = nextRoutine(routines, history, plan, now || Date.now());
   const recent = history.slice().sort((a, b) => b.startedAt - a.startedAt)[0];
-  const monday = new Date(now);
+  const pr = recentRecord(history);
+  const nameOf = (id: string) => exercises.find((e) => e.id === id)?.name ?? id;
+  const monday = new Date(now || Date.now());
   monday.setHours(0, 0, 0, 0);
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
-  const week = history.filter((w) => w.startedAt >= monday.getTime());
-  const weeklyVolume =
-    week.reduce((sum, w) => sum + workoutVolume(w), 0) *
-    (settings.unit === "lb" ? 2.2046226218 : 1);
-  const weeklyMinutes = week.reduce(
-    (sum, w) => sum + ((w.endedAt ?? w.startedAt) - w.startedAt) / 60000,
-    0,
-  );
+  const shown = next?.exercises.slice(0, 5) ?? [];
   return (
     <div className="page">
       <p className="eyebrow mb-3">{now ? dateLabel(now) : ""}</p>
-      <h1>{pt.ready}</h1>
-      <p className="subtitle">{pt.greeting}</p>
-      {next ? (
-        <article className="feature-card">
-          <div className="feature-image">
-            <img src={equipmentAsset.url} alt="Halteres em um suporte de academia" />
-            <span className="feature-tag">
-              <Dumbbell size={12} />
-              {pt.suggested}
-            </span>
-          </div>
-          <div className="feature-body">
-            <div className="flex items-center justify-between">
-              <h2 className="feature-title">{active?.name ?? next.name}</h2>
-              <ArrowUpRight className="text-muted-foreground" size={23} />
+      <h1>{pt.hello(now ? new Date(now).getHours() : 9, mockProfile.name)}</h1>
+      <div className="week-row mt-5 mb-6">
+        {pt.weekDays.map((day, i) => {
+          const d = new Date(monday);
+          d.setDate(d.getDate() + i);
+          const done = history.some(
+            (w) => w.endedAt && new Date(w.startedAt).toDateString() === d.toDateString(),
+          );
+          const today = now > 0 && d.toDateString() === new Date(now).toDateString();
+          return (
+            <div
+              key={i}
+              className={`week-day ${today ? "current" : ""}`}
+              aria-label={`${pt.weekLabels[i]}${done ? `, ${pt.done}` : ""}${today ? `, ${pt.today}` : ""}`}
+            >
+              <span>{day}</span>
+              <div className={`day-dot ${done ? "checked" : ""} ${today ? "current" : ""}`}>
+                {done ? <Check strokeWidth={3} /> : today ? d.getDate() : <span>·</span>}
+              </div>
             </div>
-            <p className="focus">{next.focus}</p>
-            <div className="feature-meta">
-              <span>
-                <Dumbbell />
-                {next.exercises.length} {pt.exercises}
-              </span>
-              <span>
-                <Clock />
-                45–60 {pt.minutes}
-              </span>
-            </div>
-            <Button size="lg" className="primary-action" onClick={() => start(next)}>
-              <Play fill="currentColor" />
-              {active ? pt.resume : pt.start}
-              <ArrowRight className="ml-auto" />
-            </Button>
-          </div>
+          );
+        })}
+      </div>
+      {active || next ? (
+        <article className="today-card">
+          <p className="eyebrow">{pt.todayWorkout}</p>
+          <h2 className="feature-title mt-1">
+            {active ? active.name : `${next!.name} · ${next!.focus}`}
+          </h2>
+          <ul className="today-list">
+            {(active
+              ? active.exercises.slice(0, 5).map((e) => ({
+                  id: e.exerciseId,
+                  sets: e.sets.length,
+                  reps: String(e.sets[0]?.reps ?? 0),
+                }))
+              : shown.map((e) => {
+                  const s = e.sets.find((x) => x.type !== "warmup") ?? e.sets[0];
+                  return {
+                    id: e.exerciseId,
+                    sets: e.sets.length,
+                    reps: s ? (s.repsMin === s.repsMax ? `${s.repsMin}` : `${s.repsMin}–${s.repsMax}`) : "0",
+                  };
+                })
+            ).map((e) => (
+              <li key={e.id}>
+                <span>{nameOf(e.id)}</span>
+                <span className="today-sets">
+                  {e.sets} × {e.reps}
+                </span>
+              </li>
+            ))}
+            {!active && next!.exercises.length > 5 && (
+              <li className="text-muted-foreground">{pt.moreExercises(next!.exercises.length - 5)}</li>
+            )}
+          </ul>
+          <Button size="lg" className="primary-action" onClick={() => start(next ?? FREE)}>
+            <Play fill="currentColor" />
+            {active ? pt.resume : pt.startWorkout}
+          </Button>
         </article>
       ) : (
-        <Empty
-          title={pt.emptyRoutines}
-          description={pt.emptyRoutinesText}
-          action={pt.freeWorkout}
-          onAction={() => start({ id: "free", name: pt.freeWorkout, focus: "", exercises: [] })}
-        />
-      )}
-      <Button
-        variant="ghost"
-        className="free-action"
-        onClick={() => start({ id: "free", name: pt.freeWorkout, focus: "", exercises: [] })}
-      >
-        <Plus size={14} />
-        {pt.freeWorkout}
-      </Button>
-      <section className="section mt-5">
-        <div className="section-heading">
-          <h2>{pt.thisWeek}</h2>
-          <span className="week-progress">
-            <strong>{week.length}</strong>/ 3 {pt.workouts}
-          </span>
-        </div>
-        <div className="week-row">
-          {pt.weekDays.map((day, i) => {
-            const d = new Date(monday);
-            d.setDate(d.getDate() + i);
-            const done = week.some(
-              (w) => new Date(w.startedAt).toDateString() === d.toDateString(),
-            );
-            const today = d.toDateString() === new Date(now).toDateString();
-            return (
-              <div
-                key={i}
-                className={`week-day ${today ? "current" : ""}`}
-                aria-label={`${pt.weekLabels[i]}${done ? `, ${pt.done}` : ""}${today ? `, ${pt.today}` : ""}`}
-              >
-                <span>{day}</span>
-                <div className={`day-dot ${done ? "checked" : ""} ${today ? "current" : ""}`}>
-                  {done ? <Check strokeWidth={3} /> : today ? d.getDate() : <span>·</span>}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <div className="stats-grid">
-          <div className="stat">
-            <Layers />
-            <div className="stat-value">{week.length}</div>
-            <div className="stat-label">{pt.sessions}</div>
-          </div>
-          <div className="stat">
-            <Weight />
-            <div className="stat-value">
-              {number(weeklyVolume / 1000, 1)}
-              <small>{settings.unit === "kg" ? "mil kg" : "mil lb"}</small>
-            </div>
-            <div className="stat-label">{pt.volume}</div>
-          </div>
-          <div className="stat">
-            <Clock />
-            <div className="stat-value">
-              {number(weeklyMinutes)}
-              <small>{pt.minutes}</small>
-            </div>
-            <div className="stat-label">{pt.time}</div>
-          </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="section-heading">
-          <h2>{pt.yourPlan}</h2>
-          <Link to="/treinos">
-            {pt.viewAll}
-            <ChevronRight size={14} />
-          </Link>
-        </div>
-        {routines.map((r, i) => (
-          <Button variant="ghost" className="routine-row" key={r.id} onClick={() => start(r)}>
-            <span className={`routine-letter ${r.id === next?.id ? "next" : ""}`}>
-              {String.fromCharCode(65 + i)}
-            </span>
-            <span className="row-main">
-              <div className="flex items-center gap-2">
-                <h3>{r.name}</h3>
-                {r.id === next?.id && <span className="next-label">{pt.next}</span>}
-              </div>
-              <p>
-                {r.focus} · {r.exercises.length} {pt.exercises}
-              </p>
-            </span>
-            <ChevronRight className="row-chevron" />
+        <div className="empty-state">
+          <Layers />
+          <h2>{pt.firstRoutine}</h2>
+          <p>{pt.firstRoutineText}</p>
+          <Button asChild>
+            <Link to="/treinos">{pt.goRoutines}</Link>
           </Button>
-        ))}
-      </section>
+        </div>
+      )}
+      {!active && (
+        <Button variant="ghost" className="free-action" onClick={() => start(FREE)}>
+          <Plus size={14} />
+          {pt.emptyWorkout}
+        </Button>
+      )}
       {recent && (
-        <section className="section">
+        <section className="section mt-5">
           <div className="section-heading">
             <h2>{pt.lastWorkout}</h2>
             <Link to="/historico">
@@ -180,6 +115,24 @@ export function Home() {
             </Link>
           </div>
           <HistoryCard workout={recent} onClick={() => setDetail(recent)} />
+        </section>
+      )}
+      {pr && (
+        <section className="section">
+          <div className="section-heading">
+            <h2>{pt.recentRecord}</h2>
+          </div>
+          <div className="record-card">
+            <Trophy />
+            <div className="min-w-0">
+              <h3>{nameOf(pr.exerciseId)}</h3>
+              <p>
+                {loadLabel(pr.kg, settings.unit)} × {pr.reps} — e1RM{" "}
+                {loadLabel(Math.round(pr.e1rm), settings.unit)}
+              </p>
+            </div>
+            <span className="eyebrow ml-auto shrink-0">{dateLabel(pr.at)}</span>
+          </div>
         </section>
       )}
       <WorkoutDetail workout={detail} onClose={() => setDetail(null)} />

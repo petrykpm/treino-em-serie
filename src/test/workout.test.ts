@@ -180,3 +180,20 @@ describe("Recordes e resumo", () => {
     expect(applyLoads(r, mk("b", 62.5, 10)).exercises[0]?.sets[0]?.targetKg).toBe(62.5);
   });
 });
+
+import { recentRecord as _recentRecord } from "@/lib/workout";
+describe("recentRecord", () => {
+  const w = (id: string, at: number, kg: number, reps: number) => ({
+    id, name: "A", startedAt: at, endedAt: at + 1, notes: "",
+    exercises: [{ exerciseId: "supino", restSeconds: 90, notes: "", skipped: false,
+      sets: [{ type: "normal" as const, kg, reps, done: true }] }],
+  });
+  it("returns the latest session that beat a previous PR", () => {
+    const r = _recentRecord([w("1", 1, 80, 5), w("2", 2, 90, 5), w("3", 3, 85, 5)]);
+    expect(r?.kg).toBe(90);
+    expect(r?.reps).toBe(5);
+  });
+  it("first-ever session is not a record", () => {
+    expect(_recentRecord([w("1", 1, 80, 5)])).toBeNull();
+  });
+});

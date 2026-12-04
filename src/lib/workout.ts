@@ -118,3 +118,30 @@ export function applyLoads(r: Routine, w: Workout): Routine {
     }),
   };
 }
+export interface RecentRecord {
+  exerciseId: string;
+  kg: number;
+  reps: number;
+  e1rm: number;
+  at: number;
+}
+/** Most recent session that beat an earlier PR; returns that session's best set (by e1RM) for the exercise. */
+export function recentRecord(history: Workout[]): RecentRecord | null {
+  const done = history.filter((w) => w.endedAt).sort((a, b) => b.startedAt - a.startedAt);
+  for (const [i, w] of done.entries()) {
+    const prs = sessionRecords(done.slice(i + 1), w);
+    const pr = prs.find((p) => p.kind === "e1rm") ?? prs[0];
+    if (!pr) continue;
+    const sets = (w.exercises.find((e) => e.exerciseId === pr.exerciseId)?.sets ?? []).filter(
+      (s) => s.done && s.type !== "warmup",
+    );
+    const best = sets.reduce<RecentRecord | null>((acc, s) => {
+      const v = e1rm(s.kg, s.reps, s.type) ?? 0;
+      return !acc || v > acc.e1rm || (v === acc.e1rm && s.kg > acc.kg)
+        ? { exerciseId: pr.exerciseId, kg: s.kg, reps: s.reps, e1rm: v, at: w.startedAt }
+        : acc;
+    }, null);
+    if (best) return best;
+  }
+  return null;
+}
