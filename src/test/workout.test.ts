@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { e1rm, records, restRemaining, nextRoutine } from "@/lib/workout";
+import { e1rm, records, restRemaining, nextRoutine, recentRecord } from "@/lib/workout";
 import { mockRoutines, mockExercises } from "@/data/mock";
 import { repo, useTreino } from "@/lib/repo";
 import type { Workout } from "@/lib/types";
@@ -108,14 +108,12 @@ describe("Persistência local", () => {
     useTreino.getState().start(r);
     const active = useTreino.getState().active;
     if (!active) throw new Error("Treino ausente");
-    useTreino
-      .getState()
-      .updateActive({
-        ...active,
-        exercises: active.exercises.map((e) =>
-          ["supino", "inclinado"].includes(e.exerciseId) ? { ...e, supersetGroup: "pair" } : e,
-        ),
-      });
+    useTreino.getState().updateActive({
+      ...active,
+      exercises: active.exercises.map((e) =>
+        ["supino", "inclinado"].includes(e.exerciseId) ? { ...e, supersetGroup: "pair" } : e,
+      ),
+    });
     useTreino.getState().toggleSet("supino", 0);
     expect(useTreino.getState().restEnd).toBeNull();
     useTreino.getState().toggleSet("inclinado", 0);
@@ -143,11 +141,33 @@ describe("fromRoutine prefill", () => {
   it("pré-preenche carga e reps da última sessão", async () => {
     const { fromRoutine } = await import("@/lib/workout");
     const routine = {
-      id: "b", name: "Treino B", focus: "",
-      exercises: [{ exerciseId: "puxada", restSeconds: 90, sets: [{ type: "normal" as const, repsMin: 8, repsMax: 12, targetKg: 50 }] }],
+      id: "b",
+      name: "Treino B",
+      focus: "",
+      exercises: [
+        {
+          exerciseId: "puxada",
+          restSeconds: 90,
+          sets: [{ type: "normal" as const, repsMin: 8, repsMax: 12, targetKg: 50 }],
+        },
+      ],
     };
-    const last = { id: "w", name: "B", startedAt: 1, endedAt: 2, notes: "",
-      exercises: [{ exerciseId: "puxada", restSeconds: 90, notes: "", skipped: false, sets: [{ type: "normal" as const, kg: 60, reps: 10, done: true }] }] };
+    const last = {
+      id: "w",
+      name: "B",
+      startedAt: 1,
+      endedAt: 2,
+      notes: "",
+      exercises: [
+        {
+          exerciseId: "puxada",
+          restSeconds: 90,
+          notes: "",
+          skipped: false,
+          sets: [{ type: "normal" as const, kg: 60, reps: 10, done: true }],
+        },
+      ],
+    };
     const w = fromRoutine(routine, 10, [last]);
     expect(w.exercises[0]?.sets[0]).toMatchObject({ kg: 60, reps: 10, done: false });
     expect(fromRoutine(routine, 10, []).exercises[0]?.sets[0]).toMatchObject({ kg: 50, reps: 12 });
@@ -156,9 +176,23 @@ describe("fromRoutine prefill", () => {
 
 describe("Recordes e resumo", () => {
   const mk = (id: string, kg: number, reps: number): Workout => ({
-    id, name: "Treino B", startedAt: 1, endedAt: 2, notes: "",
-    exercises: [{ exerciseId: "puxada", restSeconds: 90, notes: "", skipped: false,
-      sets: [{ type: "normal", kg, reps, done: true }, { type: "warmup", kg: 200, reps: 5, done: true }] }],
+    id,
+    name: "Treino B",
+    startedAt: 1,
+    endedAt: 2,
+    notes: "",
+    exercises: [
+      {
+        exerciseId: "puxada",
+        restSeconds: 90,
+        notes: "",
+        skipped: false,
+        sets: [
+          { type: "normal", kg, reps, done: true },
+          { type: "warmup", kg: 200, reps: 5, done: true },
+        ],
+      },
+    ],
   });
   it("detecta PR de carga, e1RM e volume ignorando aquecimento", async () => {
     const { sessionRecords } = await import("@/lib/workout");
@@ -175,25 +209,48 @@ describe("Recordes e resumo", () => {
   });
   it("atualiza a ficha com as cargas de hoje", async () => {
     const { applyLoads } = await import("@/lib/workout");
-    const r = { id: "b", name: "Treino B", focus: "", exercises: [{ exerciseId: "puxada", restSeconds: 90,
-      sets: [{ type: "normal" as const, repsMin: 8, repsMax: 12, targetKg: 50 }] }] };
+    const r = {
+      id: "b",
+      name: "Treino B",
+      focus: "",
+      exercises: [
+        {
+          exerciseId: "puxada",
+          restSeconds: 90,
+          sets: [{ type: "normal" as const, repsMin: 8, repsMax: 12, targetKg: 50 }],
+        },
+      ],
+    };
     expect(applyLoads(r, mk("b", 62.5, 10)).exercises[0]?.sets[0]?.targetKg).toBe(62.5);
   });
 });
 
-import { recentRecord as _recentRecord } from "@/lib/workout";
 describe("recentRecord", () => {
   const w = (id: string, at: number, kg: number, reps: number) => ({
-    id, name: "A", startedAt: at, endedAt: at + 1, notes: "",
-    exercises: [{ exerciseId: "supino", restSeconds: 90, notes: "", skipped: false,
-      sets: [{ type: "normal" as const, kg, reps, done: true }] }],
+    id,
+    name: "A",
+    startedAt: at,
+    endedAt: at + 1,
+    notes: "",
+    exercises: [
+      {
+        exerciseId: "supino",
+        restSeconds: 90,
+        notes: "",
+        skipped: false,
+        sets: [{ type: "normal" as const, kg, reps, done: true }],
+      },
+    ],
   });
   it("returns the latest session that beat a previous PR", () => {
-    const r = _recentRecord([w("1", 1, 80, 5), w("2", 2, 90, 5), w("3", 3, 85, 5)]);
+    const r = recentRecord([w("1", 1, 80, 5), w("2", 2, 90, 5), w("3", 3, 85, 5)]);
     expect(r?.kg).toBe(90);
     expect(r?.reps).toBe(5);
   });
   it("first-ever session is not a record", () => {
-    expect(_recentRecord([w("1", 1, 80, 5)])).toBeNull();
+    expect(recentRecord([w("1", 1, 80, 5)])).toBeNull();
+  });
+  it("does not show an estimated max above 12 reps", () => {
+    expect(recentRecord([w("1", 1, 80, 15), w("2", 2, 90, 15)])?.e1rm).toBeNull();
   });
 });

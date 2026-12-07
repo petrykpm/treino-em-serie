@@ -41,3 +41,4 @@ use the editor.
 - Keep decimal entry in the shared numeric-input component; retaining the edit draft lets Portuguese commas be typed without losing intermediate input.
 - Emit generated PWA assets to the host's client output directory; root build output also contains server files and must not be precached.
 - The active workout lives at `/treino/ativo` (full screen, no tab bar); new workouts pre-fill load/reps from the latest session via `fromRoutine`.
+- The Today screen may suggest the example routine while history contains only seeded workouts; once a real workout exists, use the shared rotation/schedule rule so personal training stays consistent.

@@ -1,4 +1,5 @@
 # Treino
+- [x] Conferir aba Hoje: semana, Treino B de exemplo, recorde recente, treino vazio e continuidade em todas as abas; 28 testes passaram e 320/480/530/1280px conferidos.
 - [x] Definir tema, navegação e dados mock em português.
 - [x] Implementar registro de séries, descanso, conclusão e persistência local.
 - [x] Implementar fichas, histórico, progresso e perfil.

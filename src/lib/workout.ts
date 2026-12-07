@@ -122,7 +122,7 @@ export interface RecentRecord {
   exerciseId: string;
   kg: number;
   reps: number;
-  e1rm: number;
+  e1rm: number | null;
   at: number;
 }
 /** Most recent session that beat an earlier PR; returns that session's best set (by e1RM) for the exercise. */
@@ -136,8 +136,8 @@ export function recentRecord(history: Workout[]): RecentRecord | null {
       (s) => s.done && s.type !== "warmup",
     );
     const best = sets.reduce<RecentRecord | null>((acc, s) => {
-      const v = e1rm(s.kg, s.reps, s.type) ?? 0;
-      return !acc || v > acc.e1rm || (v === acc.e1rm && s.kg > acc.kg)
+      const v = e1rm(s.kg, s.reps, s.type);
+      return !acc || (v ?? 0) > (acc.e1rm ?? 0) || (v === acc.e1rm && s.kg > acc.kg)
         ? { exerciseId: pr.exerciseId, kg: s.kg, reps: s.reps, e1rm: v, at: w.startedAt }
         : acc;
     }, null);

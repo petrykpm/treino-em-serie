@@ -17,7 +17,11 @@ export function Home() {
   const now = useNow();
   const start = useStartWorkout();
   const [detail, setDetail] = useState<Workout | null>(null);
-  const next = nextRoutine(routines, history, plan, now || Date.now());
+  const next =
+    plan.mode === "rodizio" && history.every((w) => w.id.startsWith("history-"))
+      ? (routines.find((r) => r.id === "b") ??
+        nextRoutine(routines, history, plan, now || Date.now()))
+      : nextRoutine(routines, history, plan, now || Date.now());
   const recent = history.slice().sort((a, b) => b.startedAt - a.startedAt)[0];
   const pr = recentRecord(history);
   const nameOf = (id: string) => exercises.find((e) => e.id === id)?.name ?? id;
@@ -55,7 +59,7 @@ export function Home() {
         <article className="today-card">
           <p className="eyebrow">{pt.todayWorkout}</p>
           <h2 className="feature-title mt-1">
-            {active ? active.name : `${next!.name} · ${next!.focus}`}
+            {active ? active.name : `${next?.name} · ${next?.focus}`}
           </h2>
           <ul className="today-list">
             {(active
@@ -69,7 +73,11 @@ export function Home() {
                   return {
                     id: e.exerciseId,
                     sets: e.sets.length,
-                    reps: s ? (s.repsMin === s.repsMax ? `${s.repsMin}` : `${s.repsMin}–${s.repsMax}`) : "0",
+                    reps: s
+                      ? s.repsMin === s.repsMax
+                        ? `${s.repsMin}`
+                        : `${s.repsMin}–${s.repsMax}`
+                      : "0",
                   };
                 })
             ).map((e) => (
@@ -80,8 +88,10 @@ export function Home() {
                 </span>
               </li>
             ))}
-            {!active && next!.exercises.length > 5 && (
-              <li className="text-muted-foreground">{pt.moreExercises(next!.exercises.length - 5)}</li>
+            {!active && next && next.exercises.length > 5 && (
+              <li className="text-muted-foreground">
+                {pt.moreExercises(next.exercises.length - 5)}
+              </li>
             )}
           </ul>
           <Button size="lg" className="primary-action" onClick={() => start(next ?? FREE)}>
@@ -99,12 +109,12 @@ export function Home() {
           </Button>
         </div>
       )}
-      {!active && (
+      {
         <Button variant="ghost" className="free-action" onClick={() => start(FREE)}>
           <Plus size={14} />
           {pt.emptyWorkout}
         </Button>
-      )}
+      }
       {recent && (
         <section className="section mt-5">
           <div className="section-heading">
@@ -127,8 +137,8 @@ export function Home() {
             <div className="min-w-0">
               <h3>{nameOf(pr.exerciseId)}</h3>
               <p>
-                {loadLabel(pr.kg, settings.unit)} × {pr.reps} — e1RM{" "}
-                {loadLabel(Math.round(pr.e1rm), settings.unit)}
+                {loadLabel(pr.kg, settings.unit)} × {pr.reps}
+                {pr.e1rm !== null && <> — e1RM {loadLabel(Math.round(pr.e1rm), settings.unit)}</>}
               </p>
             </div>
             <span className="eyebrow ml-auto shrink-0">{dateLabel(pr.at)}</span>
