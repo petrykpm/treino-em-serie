@@ -31,6 +31,15 @@ export interface Plan {
   routines: string[];
   days?: Record<string, string>;
 }
+export interface TrainingSheet extends Plan {
+  workouts: Routine[];
+  archived: boolean;
+  folderId?: string;
+}
+export interface TrainingFolder {
+  id: string;
+  name: string;
+}
 export interface WorkoutSet {
   type: SetType;
   kg: number;

@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { backupSchema } from "./backup";
 import { mockExercises, mockRoutines, mockPlan, makeMockHistory } from "@/data/mock";
 import { fromRoutine, completedSets, applyLoads } from "./workout";
-import type { Workout, Exercise, Routine, Plan, Settings, WorkoutSet } from "./types";
+import type { Workout, Exercise, Routine, Plan, Settings, WorkoutSet, TrainingSheet, TrainingFolder } from "./types";
 const KEY = "treino-local-v1";
 export interface LocalData {
   exercises: Exercise[];
@@ -12,6 +12,8 @@ export interface LocalData {
   active: Workout | null;
   restEnd: number | null;
   settings: Settings;
+  sheets: TrainingSheet[];
+  folders: TrainingFolder[];
 }
 export interface FinishEdit {
   name?: string;
@@ -32,6 +34,8 @@ interface Store extends LocalData {
   updateActive: (workout: Workout) => void;
   reset: () => void;
   importData: (data: unknown) => void;
+  saveSheet: (sheet: TrainingSheet) => void;
+  activateSheet: (id: string) => void;
 }
 const defaults: Settings = {
   unit: "kg",
@@ -49,6 +53,8 @@ function seed(): LocalData {
     active: null,
     restEnd: null,
     settings: defaults,
+    sheets: [{ ...mockPlan, workouts: mockRoutines, archived: false }],
+    folders: [],
   };
 }
 function snapshot(s: LocalData): LocalData {
@@ -60,10 +66,14 @@ function snapshot(s: LocalData): LocalData {
     active: s.active,
     restEnd: s.restEnd,
     settings: s.settings,
+    sheets: s.sheets,
+    folders: s.folders,
   };
 }
-function validData(d: unknown): d is LocalData {
-  return backupSchema.safeParse(d).success;
+function parseData(d: unknown): LocalData {
+  const parsed = backupSchema.parse(d);
+  return { ...parsed, folders: parsed.folders ?? [], sheets: parsed.sheets ??
+    (parsed.routines.length ? [{ ...parsed.plan, routines: parsed.routines.map((r) => r.id), workouts: parsed.routines, archived: false }] : []) };
 }
 export const useTreino = create<Store>((set, get) => ({
   exercises: mockExercises,
@@ -73,13 +83,14 @@ export const useTreino = create<Store>((set, get) => ({
   active: null,
   restEnd: null,
   settings: defaults,
+  sheets: [],
+  folders: [],
   hydrated: false,
   error: null,
   hydrate: () => {
     try {
       const raw = localStorage.getItem(KEY);
-      const data: unknown = raw ? JSON.parse(raw) : seed();
-      if (!validData(data)) throw new Error("Dados inválidos");
+      const data = parseData(raw ? JSON.parse(raw) : seed());
       set({ ...data, hydrated: true, error: null });
       if (!raw) get().save({});
     } catch {
@@ -88,6 +99,11 @@ export const useTreino = create<Store>((set, get) => ({
   },
   save: (patch) => {
     set(patch);
+    if (patch.routines || patch.plan) {
+      const s = get();
+      set({ sheets: s.sheets.map((sheet) => sheet.id === s.plan.id
+        ? { ...sheet, ...s.plan, workouts: s.routines } : sheet) });
+    }
     try {
       localStorage.setItem(KEY, JSON.stringify(snapshot(get())));
       set({ error: null });
@@ -158,10 +174,23 @@ export const useTreino = create<Store>((set, get) => ({
   },
   discard: () => get().save({ active: null, restEnd: null }),
   reset: () =>
-    get().save({ ...seed(), history: [], routines: [], plan: { ...mockPlan, routines: [] } }),
+    get().save({ ...seed(), history: [], routines: [], sheets: [], folders: [], plan: { ...mockPlan, routines: [] } }),
   importData: (data) => {
-    if (!validData(data)) throw new Error("Dados inválidos");
-    get().save(data);
+    get().save(parseData(data));
+  },
+  saveSheet: (sheet) => {
+    const s = get();
+    const sheets = s.sheets.some((x) => x.id === sheet.id)
+      ? s.sheets.map((x) => x.id === sheet.id ? sheet : x) : [...s.sheets, sheet];
+    const selected = sheet.id === s.plan.id && !sheet.archived ? sheet :
+      sheets.find((x) => x.id === s.plan.id && !x.archived) ?? sheets.find((x) => !x.archived);
+    s.save({ sheets, ...(selected ? { plan: { id: selected.id, name: selected.name, mode: selected.mode, routines: selected.routines, ...(selected.days ? { days: selected.days } : {}) }, routines: selected.workouts }
+      : { plan: { ...s.plan, routines: [], days: {} }, routines: [] }) });
+  },
+  activateSheet: (id) => {
+    const sheet = get().sheets.find((x) => x.id === id && !x.archived);
+    if (!sheet) return;
+    get().save({ routines: sheet.workouts, plan: { id: sheet.id, name: sheet.name, mode: sheet.mode, routines: sheet.routines, ...(sheet.days ? { days: sheet.days } : {}) } });
   },
 }));
 export const repo = { exportData: () => JSON.stringify(snapshot(useTreino.getState()), null, 2) };

@@ -1,4 +1,4 @@
-import type { Workout, WorkoutSet, Routine, Plan } from "./types";
+import type { Workout, WorkoutSet, Routine, Plan, TrainingSheet } from "./types";
 export function e1rm(kg: number, reps: number, type: WorkoutSet["type"] = "normal"): number | null {
   if (type === "warmup" || reps < 1 || reps > 12 || kg <= 0) return null;
   return (kg * (1 + reps / 30) + (kg * 36) / (37 - reps)) / 2;
@@ -144,4 +144,24 @@ export function recentRecord(history: Workout[]): RecentRecord | null {
     if (best) return best;
   }
   return null;
+}
+/** Duplicate independently, including fixed-day references and exercise targets. */
+export function duplicateSheet(sheet: TrainingSheet, name: string): TrainingSheet {
+  const copy = structuredClone(sheet);
+  const ids = new Map(copy.workouts.map((w) => [w.id, crypto.randomUUID()]));
+  copy.id = crypto.randomUUID();
+  copy.name = name;
+  copy.archived = false;
+  copy.workouts = copy.workouts.map((w) => ({ ...w, id: ids.get(w.id) ?? w.id }));
+  copy.routines = copy.workouts.map((w) => w.id);
+  if (copy.days) copy.days = Object.fromEntries(Object.entries(copy.days).map(([day, id]) => [day, ids.get(id) ?? ""]));
+  return copy;
+}
+/** Removing one member also clears orphaned bi-set markers. */
+export function cleanPairs(routine: Routine): Routine {
+  return { ...routine, exercises: routine.exercises.map((e) => {
+    if (!e.supersetGroup || routine.exercises.filter((x) => x.supersetGroup === e.supersetGroup).length === 2) return e;
+    const { supersetGroup: _group, ...rest } = e;
+    return rest;
+  }) };
 }
