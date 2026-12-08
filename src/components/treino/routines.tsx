@@ -1,367 +1,381 @@
 import { useState } from "react";
-import { Plus, Play, MoreHorizontal, Pencil, Trash2, ChevronUp, ChevronDown } from "lucide-react";
+import {
+  Plus,
+  Play,
+  MoreHorizontal,
+  Pencil,
+  Copy,
+  Archive,
+  FolderPlus,
+  Folder,
+  ChevronDown,
+  ChevronRight,
+  Check,
+  RotateCcw,
+  Trash2,
+  AlertCircle,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTreino } from "@/lib/repo";
-import { pt, loadLabel } from "@/i18n/pt-BR";
-import { nextRoutine } from "@/lib/workout";
-import { Sheet, Library, PageHeading, Empty, useStartWorkout } from "./common";
-import { NumericInput } from "./number-input";
-import type { Routine } from "@/lib/types";
+import { pt } from "@/i18n/pt-BR";
+import { duplicateSheet } from "@/lib/workout";
+import { Sheet, PageHeading, Empty, useStartWorkout } from "./common";
+import { SheetEditor } from "./sheet-editor";
+import type { Routine, TrainingSheet, TrainingFolder } from "@/lib/types";
+
 export function Routines() {
-  const { routines, exercises, plan, history, settings, save } = useTreino();
+  const { sheets, folders, plan, active, error, save, hydrate, saveSheet, activateSheet } =
+    useTreino();
   const start = useStartWorkout();
-  const [editing, setEditing] = useState<Routine | null>(null);
-  const [library, setLibrary] = useState(false);
-  const [deleting, setDeleting] = useState<Routine | null>(null);
-  const next = nextRoutine(routines, history, plan);
-  const editSave = () => {
-    if (!editing?.name.trim()) return;
-    editing.focus = [
-      ...new Set(
-        editing.exercises
-          .map((e) => exercises.find((x) => x.id === e.exerciseId)?.primaryMuscle)
-          .filter(Boolean),
-      ),
-    ].join(", ");
-    save({
-      routines: routines.some((r) => r.id === editing.id)
-        ? routines.map((r) => (r.id === editing.id ? editing : r))
-        : [...routines, editing],
-      plan: { ...plan, routines: [...new Set([...plan.routines, editing.id])] },
+  const [editing, setEditing] = useState<{ sheet: TrainingSheet; workoutId?: string } | null>(null);
+  const [menu, setMenu] = useState<TrainingSheet | null>(null);
+  const [archive, setArchive] = useState<TrainingSheet | null>(null);
+  const [chosen, setChosen] = useState<{ sheet: TrainingSheet; workout: Routine } | null>(null);
+  const [folder, setFolder] = useState<TrainingFolder | null>(null);
+  const [folderName, setFolderName] = useState("");
+  const [archived, setArchived] = useState(false);
+  const [collapsed, setCollapsed] = useState<string[]>([]);
+  const shown = sheets.filter((s) => s.archived === archived);
+  const newSheet = () =>
+    setEditing({
+      sheet: {
+        id: crypto.randomUUID(),
+        name: "",
+        mode: "rodizio",
+        routines: [],
+        workouts: [
+          { id: crypto.randomUUID(), name: pt.workoutLetter("A"), focus: "", exercises: [] },
+        ],
+        archived: false,
+      },
     });
-    setEditing(null);
+  const editFolder = (f?: TrainingFolder) => {
+    setFolder(f ?? { id: crypto.randomUUID(), name: "" });
+    setFolderName(f?.name ?? "");
   };
+  const groups = [{ id: "", name: pt.noFolder }, ...folders];
+  const dayLabel = (sheet: TrainingSheet, workout: Routine, i: number) =>
+    sheet.mode === "rodizio"
+      ? pt.order(i + 1)
+      : pt.weekLabels
+          .filter((_, index) => sheet.days?.[String((index + 1) % 7)] === workout.id)
+          .join(" · ") || pt.unscheduled;
   return (
-    <div className="page">
+    <div className="page sheets-page">
       <PageHeading
         title={pt.routines}
         subtitle={pt.planSubtitle}
         action={
           <Button
-            variant="secondary"
+            variant="ghost"
             size="icon"
-            aria-label={pt.newRoutine}
-            onClick={() =>
-              setEditing({ id: crypto.randomUUID(), name: "", focus: "", exercises: [] })
-            }
+            aria-label={pt.newFolder}
+            title={pt.newFolder}
+            onClick={() => editFolder()}
           >
-            <Plus />
+            <FolderPlus />
           </Button>
         }
       />
-      <div className="plan-heading">
-        <div>
-          <h2>{plan.name}</h2>
-          <p className="subtitle">
-            {routines.length} {pt.routines.toLowerCase()} · ABC
-          </p>
-        </div>
+      <div className="sheet-list-tabs">
         <Button
-          variant="ghost"
-          className="plan-mode"
-          onClick={() =>
-            save({
-              plan: {
-                ...plan,
-                mode: plan.mode === "rodizio" ? "dias_fixos" : "rodizio",
-                days: plan.days ?? {
-                  "1": routines[0]?.id ?? "",
-                  "3": routines[1]?.id ?? "",
-                  "5": routines[2]?.id ?? "",
-                },
-              },
-            })
-          }
+          variant={!archived ? "default" : "secondary"}
+          aria-pressed={!archived}
+          onClick={() => setArchived(false)}
         >
-          {plan.mode === "rodizio" ? pt.rotation : pt.fixedDays}
+          {pt.sheets}
+        </Button>
+        <Button
+          variant={archived ? "default" : "secondary"}
+          aria-pressed={archived}
+          onClick={() => setArchived(true)}
+        >
+          <Archive size={16} />
+          {pt.archived}
         </Button>
       </div>
-      {plan.mode === "dias_fixos" && (
-        <section className="mt-4">
-          <h2 className="mb-3 text-sm">{pt.schedule}</h2>
-          {pt.weekLabels.map((day, i) => {
-            const weekday = String((i + 1) % 7);
+      {error === "load" ? (
+        <div className="empty-state">
+          <AlertCircle />
+          <h2>{pt.sheetsError}</h2>
+          <Button className="mt-5" onClick={hydrate}>
+            {pt.retry}
+          </Button>
+        </div>
+      ) : (
+        <>
+          {!shown.length && (
+            <Empty
+              title={archived ? pt.archived : pt.noSheets}
+              description={archived ? pt.noArchivedText : pt.noSheetsText}
+              {...(!archived ? { action: pt.newSheet, onAction: newSheet } : {})}
+            />
+          )}
+          {groups.map((g) => {
+            const list = shown.filter((s) => (s.folderId ?? "") === g.id);
+            if (!list.length && !g.id) return null;
+            if (archived && !list.length) return null;
+            const closed = collapsed.includes(g.id);
             return (
-              <div key={day} className="setting-row">
-                <label htmlFor={`day-${i}`}>{day}</label>
-                <select
-                  id={`day-${i}`}
-                  className="field max-w-40"
-                  value={plan.days?.[weekday] ?? ""}
-                  onChange={(e) =>
-                    save({ plan: { ...plan, days: { ...plan.days, [weekday]: e.target.value } } })
-                  }
-                >
-                  <option value="">{pt.restDay}</option>
-                  {routines.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.name}
-                    </option>
+              <section className="sheet-group" key={g.id}>
+                <div className="sheet-group-head">
+                  <Button
+                    variant="ghost"
+                    className="sheet-folder-toggle"
+                    aria-expanded={!closed}
+                    onClick={() =>
+                      setCollapsed(
+                        closed ? collapsed.filter((id) => id !== g.id) : [...collapsed, g.id],
+                      )
+                    }
+                  >
+                    <Folder size={17} />
+                    <span>{g.name}</span>
+                    <small>{list.length}</small>
+                    {closed ? <ChevronRight size={16} /> : <ChevronDown size={16} />}
+                  </Button>
+                  {g.id && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`${pt.renameFolder}: ${g.name}`}
+                      title={pt.renameFolder}
+                      onClick={() => editFolder(g)}
+                    >
+                      <Pencil size={16} />
+                    </Button>
+                  )}
+                </div>
+                {!closed &&
+                  list.map((s) => (
+                    <article key={s.id} className="training-sheet-card">
+                      <div className="training-sheet-head">
+                        <div className="min-w-0 flex-1">
+                          <h2>{s.name}</h2>
+                          <p className="subtitle">
+                            {s.mode === "rodizio" ? pt.rotation : pt.fixedDays} ·{" "}
+                            {s.workouts.length} {pt.routines.toLowerCase()}
+                          </p>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          aria-label={`${pt.sheetOptions}: ${s.name}`}
+                          onClick={() => setMenu(s)}
+                        >
+                          <MoreHorizontal />
+                        </Button>
+                      </div>
+                      {!s.archived && s.id === plan.id && (
+                        <p className="current-sheet">
+                          <Check size={13} />
+                          {pt.currentSheet}
+                        </p>
+                      )}
+                      {s.workouts.map((w, i) => (
+                        <Button
+                          variant="ghost"
+                          className="sheet-workout-row"
+                          key={w.id}
+                          onClick={() => !s.archived && setChosen({ sheet: s, workout: w })}
+                          disabled={s.archived}
+                        >
+                          <span className="routine-letter">
+                            {String.fromCharCode(65 + (i % 26))}
+                          </span>
+                          <span className="row-main">
+                            <strong>{w.name}</strong>
+                            <small>{dayLabel(s, w, i)}</small>
+                            <span>
+                              {w.exercises.length} {pt.exercises}
+                            </span>
+                          </span>
+                          <ChevronRight className="row-chevron" />
+                        </Button>
+                      ))}
+                      {!s.workouts.length && <p className="subtitle py-3">{pt.noWorkout}</p>}
+                    </article>
                   ))}
-                </select>
-              </div>
+                {!closed && !list.length && <p className="subtitle px-2 pb-4">{pt.emptyFolder}</p>}
+              </section>
             );
           })}
-        </section>
+        </>
       )}
-      {!routines.length && (
-        <Empty
-          title={pt.emptyRoutines}
-          description={pt.emptyRoutinesText}
-          action={pt.newRoutine}
-          onAction={() =>
-            setEditing({ id: crypto.randomUUID(), name: "", focus: "", exercises: [] })
-          }
-        />
-      )}
-      {routines.map((r, i) => (
-        <article key={r.id} className="routine-card">
-          <div className="routine-card-head">
-            <span className={`routine-letter ${next?.id === r.id ? "next" : ""}`}>
-              {String.fromCharCode(65 + i)}
-            </span>
-            <div className="row-main">
-              <h3>{r.name}</h3>
-              <p>{r.focus}</p>
-            </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={`${pt.exerciseOptions}: ${r.name}`}
-              onClick={() => setEditing(structuredClone(r))}
-            >
-              <MoreHorizontal />
-            </Button>
-          </div>
-          <div className="exercise-preview">
-            {r.exercises.map((e) => (
-              <div key={e.exerciseId}>
-                <span>{exercises.find((x) => x.id === e.exerciseId)?.name}</span>
-                <span className="shrink-0">
-                  {e.sets.length} × {e.sets[0]?.repsMin}–{e.sets[0]?.repsMax}
-                </span>
-              </div>
-            ))}
-          </div>
-          <Button
-            variant={next?.id === r.id ? "default" : "secondary"}
-            className="w-full rounded-xl"
-            size="lg"
-            onClick={() => start(r)}
-          >
-            <Play size={16} />
-            {pt.start}
-          </Button>
-        </article>
-      ))}
-      <Sheet
-        open={!!editing && !library}
-        onClose={() => setEditing(null)}
-        title={editing?.name || pt.newRoutine}
-      >
-        <label className="field-label" htmlFor="routine-name">
-          {pt.routineName}
-        </label>
-        <input
-          id="routine-name"
-          className="field"
-          maxLength={60}
-          value={editing?.name ?? ""}
-          onChange={(e) => {
-            if (editing) setEditing({ ...editing, name: e.target.value });
-          }}
-        />
-        {editing?.exercises.map((e, i) => (
-          <div key={e.exerciseId} className="border-b border-border py-4">
-            <h3 className="mb-2 text-sm">{exercises.find((x) => x.id === e.exerciseId)?.name}</h3>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs text-muted-foreground">
-                {e.sets.length} {pt.sets} · {loadLabel(e.sets[0]?.targetKg ?? 0, settings.unit)}
-              </span>
-              <div className="flex gap-2">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={pt.reorder}
-                  disabled={i === 0}
-                  onClick={() => {
-                    const list = [...editing.exercises];
-                    const before = list[i - 1];
-                    if (!before) return;
-                    list[i - 1] = e;
-                    list[i] = before;
-                    setEditing({ ...editing, exercises: list });
-                  }}
-                >
-                  <ChevronUp />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={pt.remove}
-                  onClick={() =>
-                    setEditing({ ...editing, exercises: editing.exercises.filter((x) => x !== e) })
-                  }
-                >
-                  <Trash2 />
-                </Button>
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              <label className="text-xs text-muted-foreground">
-                {pt.sets}
-                <input
-                  className="field mt-2"
-                  type="number"
-                  min={1}
-                  max={20}
-                  value={e.sets.length}
-                  onChange={(event) => {
-                    const count = Math.min(20, Math.max(1, Number(event.target.value)));
-                    setEditing({
-                      ...editing,
-                      exercises: editing.exercises.map((x) =>
-                        x === e
-                          ? {
-                              ...e,
-                              sets: Array.from({ length: count }, () => ({
-                                ...(e.sets[0] ?? {
-                                  type: "normal",
-                                  repsMin: 8,
-                                  repsMax: 12,
-                                  targetKg: 0,
-                                }),
-                              })),
-                            }
-                          : x,
-                      ),
-                    });
-                  }}
-                />
-              </label>
-              <label className="text-xs text-muted-foreground">
-                {pt.reps}
-                <input
-                  className="field mt-2"
-                  type="number"
-                  min={1}
-                  max={999}
-                  value={e.sets[0]?.repsMax ?? 12}
-                  onChange={(event) =>
-                    setEditing({
-                      ...editing,
-                      exercises: editing.exercises.map((x) =>
-                        x === e
-                          ? {
-                              ...e,
-                              sets: e.sets.map((s) => ({
-                                ...s,
-                                repsMax: Math.max(1, Number(event.target.value)),
-                                repsMin: Math.max(1, Number(event.target.value)),
-                              })),
-                            }
-                          : x,
-                      ),
-                    })
-                  }
-                />
-              </label>
-              <label className="text-xs text-muted-foreground">
-                {pt.load} ({settings.unit})
-                <NumericInput
-                  className="field mt-2"
-                  decimal
-                  label={pt.load}
-                  value={(e.sets[0]?.targetKg ?? 0) * (settings.unit === "lb" ? 2.2046226218 : 1)}
-                  onChange={(v) =>
-                    setEditing({
-                      ...editing,
-                      exercises: editing.exercises.map((x) =>
-                        x === e
-                          ? {
-                              ...e,
-                              sets: e.sets.map((s) => ({
-                                ...s,
-                                targetKg: v / (settings.unit === "lb" ? 2.2046226218 : 1),
-                              })),
-                            }
-                          : x,
-                      ),
-                    })
-                  }
-                />
-              </label>
-            </div>
-          </div>
-        ))}
-        <Button variant="outline" className="mt-5 w-full" onClick={() => setLibrary(true)}>
-          <Plus />
-          {pt.addExercise}
-        </Button>
-        <Button className="primary-action mt-4" disabled={!editing?.name.trim()} onClick={editSave}>
-          <Pencil />
-          {editing && routines.some((r) => r.id === editing.id) ? pt.save : pt.createRoutine}
-        </Button>
-        {editing && routines.some((r) => r.id === editing.id) && (
+      <Button className="sheet-fab" size="lg" onClick={newSheet}>
+        <Plus />
+        {pt.newSheet}
+      </Button>
+      <Sheet open={!!menu} onClose={() => setMenu(null)} title={menu?.name ?? pt.sheetOptions}>
+        {menu?.archived ? (
           <Button
             variant="ghost"
-            className="mt-3 w-full text-destructive"
+            className="sheet-menu-action"
             onClick={() => {
-              setDeleting(editing);
-              setEditing(null);
+              if (menu) saveSheet({ ...menu, archived: false });
+              setMenu(null);
+            }}
+          >
+            <RotateCcw />
+            {pt.restore}
+          </Button>
+        ) : (
+          <>
+            <Button
+              variant="ghost"
+              className="sheet-menu-action"
+              onClick={() => {
+                if (menu) setEditing({ sheet: menu });
+                setMenu(null);
+              }}
+            >
+              <Pencil />
+              {pt.edit}
+            </Button>
+            <Button
+              variant="ghost"
+              className="sheet-menu-action"
+              onClick={() => {
+                if (menu) saveSheet(duplicateSheet(menu, pt.copyName(menu.name)));
+                setMenu(null);
+              }}
+            >
+              <Copy />
+              {pt.duplicate}
+            </Button>
+            <Button
+              variant="ghost"
+              className="sheet-menu-action"
+              onClick={() => {
+                setArchive(menu);
+                setMenu(null);
+              }}
+            >
+              <Archive />
+              {pt.archive}
+            </Button>
+            {menu?.id !== plan.id && (
+              <Button
+                variant="ghost"
+                className="sheet-menu-action"
+                onClick={() => {
+                  if (menu) activateSheet(menu.id);
+                  setMenu(null);
+                }}
+              >
+                <Check />
+                {pt.useSheet}
+              </Button>
+            )}
+          </>
+        )}
+      </Sheet>
+      <Sheet
+        open={!!archive}
+        onClose={() => setArchive(null)}
+        title={pt.archiveQuestion}
+        description={pt.archiveText}
+      >
+        <Button
+          className="primary-action"
+          onClick={() => {
+            if (archive) saveSheet({ ...archive, archived: true });
+            setArchive(null);
+          }}
+        >
+          <Archive />
+          {pt.archive}
+        </Button>
+      </Sheet>
+      <Sheet
+        open={!!chosen}
+        onClose={() => setChosen(null)}
+        title={chosen?.workout.name ?? pt.routines}
+        description={chosen?.workout.focus}
+      >
+        <Button
+          className="primary-action"
+          onClick={() => {
+            if (!chosen) return;
+            if (!active) activateSheet(chosen.sheet.id);
+            start(chosen.workout);
+          }}
+        >
+          <Play fill="currentColor" />
+          {active ? pt.resume : pt.startThisWorkout}
+        </Button>
+        <Button
+          variant="ghost"
+          className="sheet-menu-action"
+          onClick={() => {
+            if (chosen) setEditing({ sheet: chosen.sheet, workoutId: chosen.workout.id });
+            setChosen(null);
+          }}
+        >
+          <Pencil />
+          {pt.edit}
+        </Button>
+      </Sheet>
+      <Sheet
+        open={!!folder}
+        onClose={() => setFolder(null)}
+        title={folder?.name ? pt.renameFolder : pt.newFolder}
+      >
+        <label className="field-label" htmlFor="folder-name">
+          {pt.folderName}
+        </label>
+        <input
+          id="folder-name"
+          className="field"
+          value={folderName}
+          onChange={(e) => setFolderName(e.target.value)}
+        />
+        <Button
+          className="primary-action mt-5"
+          disabled={!folderName.trim()}
+          onClick={() => {
+            if (!folder) return;
+            const updated = { ...folder, name: folderName.trim() };
+            save({
+              folders: folders.some((f) => f.id === folder.id)
+                ? folders.map((f) => (f.id === folder.id ? updated : f))
+                : [...folders, updated],
+            });
+            setFolder(null);
+          }}
+        >
+          <Check />
+          {folder?.name ? pt.save : pt.createFolder}
+        </Button>
+        {folder?.name && (
+          <Button
+            variant="ghost"
+            className="sheet-menu-action text-destructive"
+            onClick={() => {
+              if (!folder) return;
+              save({
+                folders: folders.filter((f) => f.id !== folder.id),
+                sheets: sheets.map((s) => {
+                  if (s.folderId !== folder.id) return s;
+                  const { folderId: _id, ...rest } = s;
+                  return rest;
+                }),
+              });
+              setFolder(null);
             }}
           >
             <Trash2 />
-            {pt.remove}
+            {pt.deleteFolder}
           </Button>
         )}
       </Sheet>
-      <Library
-        open={library}
-        onClose={() => setLibrary(false)}
-        onSelect={(e) => {
-          if (!editing) return;
-          if (!editing.exercises.some((x) => x.exerciseId === e.id))
-            setEditing({
-              ...editing,
-              exercises: [
-                ...editing.exercises,
-                {
-                  exerciseId: e.id,
-                  restSeconds: settings.restSeconds,
-                  sets: Array.from({ length: 3 }, () => ({
-                    type: "normal",
-                    repsMin: 8,
-                    repsMax: 12,
-                    targetKg: 0,
-                  })),
-                },
-              ],
-            });
-          setLibrary(false);
-        }}
-      />
-      <Sheet
-        open={!!deleting}
-        onClose={() => setDeleting(null)}
-        title={pt.remove}
-        description={deleting?.name}
-      >
-        <Button
-          variant="destructive"
-          className="primary-action"
-          onClick={() => {
-            save({
-              routines: routines.filter((r) => r.id !== deleting?.id),
-              plan: { ...plan, routines: plan.routines.filter((id) => id !== deleting?.id) },
-            });
-            setDeleting(null);
-          }}
-        >
-          <Trash2 />
-          {pt.remove}
-        </Button>
-      </Sheet>
+      {editing && (
+        <SheetEditor
+          initial={editing.sheet}
+          {...(editing.workoutId ? { initialWorkoutId: editing.workoutId } : {})}
+          onClose={() => setEditing(null)}
+        />
+      )}
     </div>
   );
 }

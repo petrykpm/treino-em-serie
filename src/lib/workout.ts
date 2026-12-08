@@ -154,14 +154,24 @@ export function duplicateSheet(sheet: TrainingSheet, name: string): TrainingShee
   copy.archived = false;
   copy.workouts = copy.workouts.map((w) => ({ ...w, id: ids.get(w.id) ?? w.id }));
   copy.routines = copy.workouts.map((w) => w.id);
-  if (copy.days) copy.days = Object.fromEntries(Object.entries(copy.days).map(([day, id]) => [day, ids.get(id) ?? ""]));
+  if (copy.days)
+    copy.days = Object.fromEntries(
+      Object.entries(copy.days).map(([day, id]) => [day, ids.get(id) ?? ""]),
+    );
   return copy;
 }
 /** Removing one member also clears orphaned bi-set markers. */
 export function cleanPairs(routine: Routine): Routine {
-  return { ...routine, exercises: routine.exercises.map((e) => {
-    if (!e.supersetGroup || routine.exercises.filter((x) => x.supersetGroup === e.supersetGroup).length === 2) return e;
-    const { supersetGroup: _group, ...rest } = e;
-    return rest;
-  }) };
+  return {
+    ...routine,
+    exercises: routine.exercises.map((e) => {
+      if (
+        !e.supersetGroup ||
+        routine.exercises.filter((x) => x.supersetGroup === e.supersetGroup).length === 2
+      )
+        return e;
+      const { supersetGroup: _group, ...rest } = e;
+      return rest;
+    }),
+  };
 }
