@@ -71,8 +71,20 @@ export const backupSchema = z
         ]),
         isCustom: z.boolean(),
         imageUrl: z.string().optional(),
+        instructions: z.array(z.string()).optional(),
       }),
     ),
+    profile: z.object({ name: z.string() }).optional(),
+    measurements: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          date: positive,
+          bodyKg: positive.optional(),
+          waistCm: positive.optional(),
+        }),
+      )
+      .optional(),
     routines: z.array(routine),
     plan,
     sheets: z
@@ -94,6 +106,10 @@ export const backupSchema = z
       sound: z.boolean(),
       vibration: z.boolean(),
       restSeconds: positive.max(3600),
+      loadStep: z.number().positive().max(100).optional(),
+      showRpe: z.boolean().optional(),
+      theme: z.enum(["dark", "light"]).optional(),
+      weekStart: z.union([z.literal(0), z.literal(1)]).optional(),
     }),
   })
   .superRefine((data, ctx) => {

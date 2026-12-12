@@ -206,7 +206,9 @@ function ExerciseCard({
                   className="step-btn"
                   aria-label={`${pt.decreaseLoad} ${i + 1}: ${exercise?.name}`}
                   onClick={() =>
-                    setValue(entry.exerciseId, i, { kg: Math.max(0, s.kg - 2.5 / factor) })
+                    setValue(entry.exerciseId, i, {
+                      kg: Math.max(0, s.kg - (settings.loadStep ?? 2.5) / factor),
+                    })
                   }
                 >
                   <Minus size={14} />
@@ -221,7 +223,11 @@ function ExerciseCard({
                   type="button"
                   className="step-btn"
                   aria-label={`${pt.increaseLoad} ${i + 1}: ${exercise?.name}`}
-                  onClick={() => setValue(entry.exerciseId, i, { kg: s.kg + 2.5 / factor })}
+                  onClick={() =>
+                    setValue(entry.exerciseId, i, {
+                      kg: s.kg + (settings.loadStep ?? 2.5) / factor,
+                    })
+                  }
                 >
                   <Plus size={14} />
                 </button>
@@ -446,6 +452,13 @@ export function WorkoutScreen() {
       void navigate({ to: "/treino/concluido" });
     }
   };
+  const newEntry = (exerciseId: string): WorkoutExercise => ({
+    exerciseId,
+    restSeconds: settings.restSeconds,
+    notes: "",
+    skipped: false,
+    sets: Array.from({ length: 3 }, () => ({ type: "normal", kg: 0, reps: 12, done: false })),
+  });
   const undoRemove = () => {
     const u = toast?.undo;
     const current = useTreino.getState().active;
@@ -486,7 +499,10 @@ export function WorkoutScreen() {
             {clock(now ? Math.floor((now - active.startedAt) / 1000) : 0)}
           </span>
           <span>
-            {pt.setsShort} <strong>{completedSets(active)}/{totalSets}</strong>
+            {pt.setsShort}{" "}
+            <strong>
+              {completedSets(active)}/{totalSets}
+            </strong>
           </span>
           <span>
             {pt.volumeShort}{" "}
@@ -572,7 +588,9 @@ export function WorkoutScreen() {
             >
               <span className="rest-time">{flash ? pt.restOver : clockShort(remaining)}</span>
               <span className="rest-progress">
-                <span style={{ width: `${restEnd ? (remaining / restTotal.current) * 100 : 0}%` }} />
+                <span
+                  style={{ width: `${restEnd ? (remaining / restTotal.current) * 100 : 0}%` }}
+                />
               </span>
             </button>
             {restEnd && (
@@ -597,32 +615,34 @@ export function WorkoutScreen() {
       </div>
       <Library
         open={library}
+        multiple={!replaceId}
+        excludeIds={active.exercises.map((x) => x.exerciseId)}
         onClose={() => {
           setLibrary(false);
           setReplaceId(null);
         }}
         onSelect={(e) => {
           if (active.exercises.some((x) => x.exerciseId === e.id) && e.id !== replaceId) return;
-          const entry: WorkoutExercise = {
-            exerciseId: e.id,
-            restSeconds: settings.restSeconds,
-            notes: "",
-            skipped: false,
-            sets: Array.from({ length: 3 }, () => ({
-              type: "normal",
-              kg: 0,
-              reps: 12,
-              done: false,
-            })),
-          };
           updateActive({
             ...active,
-            exercises: replaceId
-              ? active.exercises.map((x) => (x.exerciseId === replaceId ? entry : x))
-              : [...active.exercises, entry],
+            exercises: active.exercises.map((x) =>
+              x.exerciseId === replaceId ? newEntry(e.id) : x,
+            ),
           });
           setLibrary(false);
           setReplaceId(null);
+        }}
+        onSelectMany={(list) => {
+          updateActive({
+            ...active,
+            exercises: [
+              ...active.exercises,
+              ...list
+                .filter((e) => !active.exercises.some((x) => x.exerciseId === e.id))
+                .map((e) => newEntry(e.id)),
+            ],
+          });
+          setLibrary(false);
         }}
       />
       <Sheet
@@ -778,17 +798,19 @@ export function WorkoutScreen() {
             {t === "normal" ? pt.normal : pt[t]}
           </Button>
         ))}
-        <Button
-          variant="ghost"
-          className="option-row"
-          onClick={() => {
-            setEffort(type);
-            setType(null);
-          }}
-        >
-          <Trophy />
-          {pt.effort}
-        </Button>
+        {settings.showRpe !== false && (
+          <Button
+            variant="ghost"
+            className="option-row"
+            onClick={() => {
+              setEffort(type);
+              setType(null);
+            }}
+          >
+            <Trophy />
+            {pt.effort}
+          </Button>
+        )}
         <Button
           variant="ghost"
           className="option-row"

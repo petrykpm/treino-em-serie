@@ -40,7 +40,18 @@ export function AppShell({ children }: { children: ReactNode }) {
     store.hydrate();
     void setupOffline().catch(() => {});
   }, []);
+  const isActive = (to: string) =>
+    pathname === to || (to === "/perfil" && pathname === "/exercicios");
   const training = pathname === "/treino/ativo";
+  const theme = store.settings.theme ?? "dark";
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("dark", theme === "dark");
+    root.classList.toggle("light", theme === "light");
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "light" ? "#F6F6F8" : "#0B0B0F");
+  }, [theme]);
   return (
     <div className="app-frame">
       {!training && (
@@ -96,8 +107,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Link
                 key={t.to}
                 to={t.to}
-                className={`tab-link ${pathname === t.to ? "active" : ""}`}
-                aria-current={pathname === t.to ? "page" : undefined}
+                className={`tab-link ${isActive(t.to) ? "active" : ""}`}
+                aria-current={isActive(t.to) ? "page" : undefined}
               >
                 <t.icon />
                 <span>{t.label}</span>

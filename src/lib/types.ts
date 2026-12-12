@@ -9,6 +9,7 @@ export interface Exercise {
   equipment: string;
   trackingType: TrackingType;
   imageUrl?: string;
+  instructions?: string[];
   isCustom: boolean;
 }
 export interface RoutineExercise {
@@ -69,4 +70,19 @@ export interface Settings {
   sound: boolean;
   vibration: boolean;
   restSeconds: number;
+  /** Load step for the +/- buttons, in kg (shown converted when the unit is lb). */
+  loadStep?: number;
+  showRpe?: boolean;
+  theme?: "dark" | "light";
+  /** First day of the week in the calendar: 1 = Monday, 0 = Sunday. */
+  weekStart?: 0 | 1;
+}
+export interface UserProfile {
+  name: string;
+}
+export interface Measurement {
+  id: string;
+  date: number;
+  bodyKg?: number | undefined;
+  waistCm?: number | undefined;
 }
