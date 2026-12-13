@@ -15,6 +15,21 @@ import type {
   Measurement,
 } from "./types";
 const KEY = "treino-local-v1";
+const CATALOG_KEY = "treino-catalog-v1";
+
+/** Junta o catálogo (free-exercise-db em pt-BR) uma única vez por aparelho. */
+async function mergeCatalog(get: () => Store) {
+  try {
+    if (localStorage.getItem(CATALOG_KEY)) return;
+    const { catalogExercises } = await import("@/data/catalog");
+    const have = new Set(get().exercises.map((e) => e.id));
+    const extra = catalogExercises.filter((e) => !have.has(e.id));
+    get().save({ exercises: [...get().exercises, ...extra] });
+    localStorage.setItem(CATALOG_KEY, "1");
+  } catch {
+    /* tenta de novo na próxima abertura */
+  }
+}
 export interface LocalData {
   exercises: Exercise[];
   routines: Routine[];
@@ -140,6 +155,7 @@ export const useTreino = create<Store>((set, get) => ({
       const data = parseData(raw ? JSON.parse(raw) : seed());
       set({ ...data, hydrated: true, error: null });
       if (!raw) get().save({});
+      void mergeCatalog(get);
     } catch {
       set({ hydrated: true, error: "load" });
     }
