@@ -1,3 +1,4 @@
+import { AccountSection } from "./account";
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -173,6 +174,7 @@ export function Profile() {
           />
         </div>
       </div>
+      <AccountSection />
       <section className="settings-section">
         <h2>{pt.library}</h2>
         <Button variant="ghost" className="data-button" asChild>

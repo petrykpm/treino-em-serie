@@ -6,12 +6,15 @@ import { useTreino } from "@/lib/repo";
 import { pt, number } from "@/i18n/pt-BR";
 import { completedSets, sessionRecords, weekCount, workoutVolume } from "@/lib/workout";
 import { Empty } from "./common";
+import { authAvailable, useAuth } from "@/lib/auth";
 
 const kindLabel = { load: pt.bestLoad, e1rm: pt.estimatedMax, volume: pt.setVolume } as const;
 
 export function SummaryScreen() {
   const { history, exercises, plan, hydrated, settings } = useTreino();
   const [msg, setMsg] = useState<string | null>(null);
+  const user = useAuth((a) => a.user);
+  const authReady = useAuth((a) => a.ready);
   const last = history
     .filter((w) => w.endedAt)
     .slice()
@@ -108,6 +111,15 @@ export function SummaryScreen() {
         <p role="status" className="subtitle mt-3 text-center">
           {msg}
         </p>
+      )}
+      {authReady && !user && authAvailable() && (
+        <div className="stat mt-3" role="note">
+          <strong>{pt.cloud.nudgeTitle}</strong>
+          <p className="subtitle">{pt.cloud.nudgeText}</p>
+          <Button asChild variant="outline" className="mt-2 w-full">
+            <Link to="/perfil">{pt.cloud.nudgeCta}</Link>
+          </Button>
+        </div>
       )}
       <Button asChild variant="ghost" className="mt-3 w-full">
         <Link to="/">{pt.backHome}</Link>
