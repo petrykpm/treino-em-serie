@@ -15,6 +15,7 @@ import {
 import { useTreino } from "@/lib/repo";
 import { pt, clock } from "@/i18n/pt-BR";
 import { setupOffline } from "@/lib/pwa";
+import { useAuthBootstrap } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 export function useNow() {
   const [now, setNow] = useState(0);
@@ -36,6 +37,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useLocation({ select: (s) => s.pathname });
   const store = useTreino();
   const now = useNow();
+  useAuthBootstrap();
   useEffect(() => {
     store.hydrate();
     void setupOffline().catch(() => {});
