@@ -5,15 +5,16 @@ import { Button } from "@/components/ui/button";
 import { pt, dateLabel, loadLabel } from "@/i18n/pt-BR";
 import { useTreino } from "@/lib/repo";
 import { nextRoutine, recentRecord } from "@/lib/workout";
-import { mockProfile } from "@/data/mock";
 import { useNow } from "./shell";
-import { HistoryCard, WorkoutDetail, useStartWorkout } from "./common";
+import { HistoryCard, useStartWorkout } from "./common";
+import { WorkoutDetail } from "./workout-detail";
 import type { Workout } from "@/lib/types";
 
 const FREE = { id: "free", name: pt.emptyWorkout, focus: "", exercises: [] };
 
 export function Home() {
-  const { routines, history, active, settings, plan, exercises } = useTreino();
+  const { routines, history, active, settings, plan, exercises, profile } = useTreino();
+  const profileName = profile.name.trim() || "atleta";
   const now = useNow();
   const start = useStartWorkout();
   const [detail, setDetail] = useState<Workout | null>(null);
@@ -32,7 +33,7 @@ export function Home() {
   return (
     <div className="page">
       <p className="eyebrow mb-3">{now ? dateLabel(now) : ""}</p>
-      <h1>{pt.hello(now ? new Date(now).getHours() : 9, mockProfile.name)}</h1>
+      <h1>{pt.hello(now ? new Date(now).getHours() : 9, profileName)}</h1>
       <div className="week-row mt-5 mb-6">
         {pt.weekDays.map((day, i) => {
           const d = new Date(monday);

@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { backupSchema } from "./backup";
-import { mockExercises, mockRoutines, mockPlan, makeMockHistory } from "@/data/mock";
+import { mockExercises, mockRoutines, mockPlan, mockProfile, makeMockHistory } from "@/data/mock";
 import { fromRoutine, completedSets, applyLoads } from "./workout";
 import type {
   Workout,
@@ -11,6 +11,8 @@ import type {
   WorkoutSet,
   TrainingSheet,
   TrainingFolder,
+  UserProfile,
+  Measurement,
 } from "./types";
 const KEY = "treino-local-v1";
 export interface LocalData {
@@ -23,6 +25,8 @@ export interface LocalData {
   settings: Settings;
   sheets: TrainingSheet[];
   folders: TrainingFolder[];
+  profile: UserProfile;
+  measurements: Measurement[];
 }
 export interface FinishEdit {
   name?: string;
@@ -45,6 +49,11 @@ interface Store extends LocalData {
   importData: (data: unknown) => void;
   saveSheet: (sheet: TrainingSheet) => void;
   activateSheet: (id: string) => void;
+  updateWorkout: (workout: Workout) => void;
+  removeWorkout: (id: string) => Workout | undefined;
+  restoreWorkout: (workout: Workout) => void;
+  saveExercise: (exercise: Exercise) => void;
+  removeExercise: (id: string) => boolean;
 }
 const defaults: Settings = {
   unit: "kg",
@@ -64,6 +73,8 @@ function seed(): LocalData {
     settings: defaults,
     sheets: [{ ...mockPlan, workouts: mockRoutines, archived: false }],
     folders: [],
+    profile: mockProfile,
+    measurements: [],
   };
 }
 function snapshot(s: LocalData): LocalData {
@@ -77,6 +88,8 @@ function snapshot(s: LocalData): LocalData {
     settings: s.settings,
     sheets: s.sheets,
     folders: s.folders,
+    profile: s.profile,
+    measurements: s.measurements,
   };
 }
 function parseData(d: unknown): LocalData {
@@ -85,6 +98,8 @@ function parseData(d: unknown): LocalData {
   return {
     ...parsed,
     folders: parsed.folders ?? [],
+    profile: parsed.profile ?? mockProfile,
+    measurements: parsed.measurements ?? [],
     sheets:
       parsed.sheets ??
       (parsed.routines.length
@@ -101,7 +116,8 @@ function parseData(d: unknown): LocalData {
 }
 function validData(
   d: unknown,
-): d is Omit<LocalData, "sheets" | "folders"> & Partial<Pick<LocalData, "sheets" | "folders">> {
+): d is Omit<LocalData, "sheets" | "folders" | "profile" | "measurements"> &
+  Partial<Pick<LocalData, "sheets" | "folders" | "profile" | "measurements">> {
   return backupSchema.safeParse(d).success;
 }
 export const useTreino = create<Store>((set, get) => ({
@@ -114,6 +130,8 @@ export const useTreino = create<Store>((set, get) => ({
   settings: defaults,
   sheets: [],
   folders: [],
+  profile: mockProfile,
+  measurements: [],
   hydrated: false,
   error: null,
   hydrate: () => {
@@ -212,6 +230,9 @@ export const useTreino = create<Store>((set, get) => ({
   reset: () =>
     get().save({
       ...seed(),
+      settings: get().settings,
+      profile: get().profile,
+      measurements: [],
       history: [],
       routines: [],
       sheets: [],
@@ -260,6 +281,36 @@ export const useTreino = create<Store>((set, get) => ({
         ...(sheet.days ? { days: sheet.days } : {}),
       },
     });
+  },
+  updateWorkout: (workout) =>
+    get().save({ history: get().history.map((w) => (w.id === workout.id ? workout : w)) }),
+  removeWorkout: (id) => {
+    const found = get().history.find((w) => w.id === id);
+    if (found) get().save({ history: get().history.filter((w) => w.id !== id) });
+    return found;
+  },
+  restoreWorkout: (workout) => {
+    if (get().history.some((w) => w.id === workout.id)) return;
+    get().save({ history: [...get().history, workout] });
+  },
+  saveExercise: (exercise) => {
+    const list = get().exercises;
+    get().save({
+      exercises: list.some((e) => e.id === exercise.id)
+        ? list.map((e) => (e.id === exercise.id ? exercise : e))
+        : [...list, exercise],
+    });
+  },
+  removeExercise: (id) => {
+    const s = get();
+    const used =
+      s.history.some((w) => w.exercises.some((e) => e.exerciseId === id)) ||
+      s.active?.exercises.some((e) => e.exerciseId === id) ||
+      s.routines.some((r) => r.exercises.some((e) => e.exerciseId === id)) ||
+      s.sheets.some((x) => x.workouts.some((r) => r.exercises.some((e) => e.exerciseId === id)));
+    if (used) return false;
+    s.save({ exercises: s.exercises.filter((e) => e.id !== id) });
+    return true;
   },
 }));
 export const repo = { exportData: () => JSON.stringify(snapshot(useTreino.getState()), null, 2) };

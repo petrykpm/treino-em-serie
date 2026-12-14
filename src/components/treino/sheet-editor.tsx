@@ -566,26 +566,30 @@ export function SheetEditor({
           </Sheet>
           <Library
             open={library}
+            multiple
+            excludeIds={workout?.exercises.map((x) => x.exerciseId) ?? []}
             onClose={() => setLibrary(false)}
-            onSelect={(e) => {
+            onSelect={() => setLibrary(false)}
+            onSelectMany={(list) => {
               if (!workout) return;
-              if (!workout.exercises.some((x) => x.exerciseId === e.id))
-                changeWorkout({
-                  ...workout,
-                  exercises: [
-                    ...workout.exercises,
-                    {
+              changeWorkout({
+                ...workout,
+                exercises: [
+                  ...workout.exercises,
+                  ...list
+                    .filter((e) => !workout.exercises.some((x) => x.exerciseId === e.id))
+                    .map((e) => ({
                       exerciseId: e.id,
                       restSeconds: settings.restSeconds,
                       sets: Array.from({ length: 3 }, () => ({
-                        type: "normal",
+                        type: "normal" as const,
                         repsMin: 8,
                         repsMax: 10,
                         targetKg: 0,
                       })),
-                    },
-                  ],
-                });
+                    })),
+                ],
+              });
               setLibrary(false);
             }}
           />

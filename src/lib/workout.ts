@@ -175,3 +175,146 @@ export function cleanPairs(routine: Routine): Routine {
     }),
   };
 }
+export type Metric = "e1rm" | "load" | "volume";
+export interface SeriesPoint {
+  at: number;
+  value: number;
+  detail: string;
+}
+/** Best value of `metric` per session for one exercise (warm-ups ignored), oldest first. `factor` converts kg to the display unit. */
+export function exerciseSeries(
+  history: Workout[],
+  exerciseId: string,
+  metric: Metric,
+  rangeDays: number,
+  factor = 1,
+): SeriesPoint[] {
+  const last = history.reduce((max, w) => Math.max(max, w.startedAt), 0);
+  const from = Number.isFinite(rangeDays) ? last - rangeDays * 86400000 : 0;
+  return history
+    .filter((w) => w.startedAt >= from)
+    .slice()
+    .sort((a, b) => a.startedAt - b.startedAt)
+    .flatMap((w) => {
+      const sets = w.exercises
+        .filter((e) => e.exerciseId === exerciseId)
+        .flatMap((e) => e.sets)
+        .filter((s) => s.done && s.type !== "warmup");
+      const scored = sets
+        .map((s) => ({
+          s,
+          v:
+            metric === "e1rm"
+              ? (e1rm(s.kg, s.reps, s.type) ?? 0)
+              : metric === "load"
+                ? s.kg
+                : s.kg * s.reps,
+        }))
+        .filter((x) => x.v > 0);
+      if (!scored.length) return [];
+      const best = scored.reduce((a, b) => (b.v > a.v ? b : a));
+      return [
+        {
+          at: w.startedAt,
+          value:
+            metric === "volume"
+              ? scored.reduce((sum, x) => sum + x.s.kg * x.s.reps, 0) * factor
+              : best.v * factor,
+          detail: `${Math.round(best.s.kg * factor * 10) / 10} × ${best.s.reps}`,
+        },
+      ];
+    });
+}
+/** True when the workout beat an earlier PR (compared only with older sessions). */
+export function workoutHasRecord(history: Workout[], workout: Workout): boolean {
+  return (
+    sessionRecords(
+      history.filter((w) => w.startedAt < workout.startedAt),
+      workout,
+    ).length > 0
+  );
+}
+export interface RecentPr extends SessionRecord {
+  at: number;
+  workoutId: string;
+}
+/** Latest PRs across all exercises, newest first. */
+export function recentRecords(history: Workout[], limit = 6): RecentPr[] {
+  const done = history.filter((w) => w.endedAt).sort((a, b) => b.startedAt - a.startedAt);
+  const out: RecentPr[] = [];
+  for (const [i, w] of done.entries()) {
+    for (const r of sessionRecords(done.slice(i + 1), w)) {
+      out.push({ ...r, at: w.startedAt, workoutId: w.id });
+    }
+    if (out.length >= limit) break;
+  }
+  return out.slice(0, limit);
+}
+/** A fresh, not-yet-done copy of a finished workout (only the sets that were completed). */
+export function duplicateWorkout(w: Workout, now = Date.now()): Workout {
+  return {
+    id: crypto.randomUUID(),
+    name: w.name,
+    startedAt: now,
+    notes: "",
+    exercises: w.exercises
+      .map((e) => ({
+        exerciseId: e.exerciseId,
+        restSeconds: e.restSeconds,
+        notes: "",
+        skipped: false,
+        ...(e.supersetGroup ? { supersetGroup: e.supersetGroup } : {}),
+        sets: e.sets
+          .filter((s) => s.done)
+          .map((s) => ({ type: s.type, kg: s.kg, reps: s.reps, done: false })),
+      }))
+      .filter((e) => e.sets.length > 0),
+  };
+}
+export interface PlatesResult {
+  perSide: { plate: number; count: number }[];
+  remainder: number;
+}
+/** Greedy plate loading per side. All values are in the same unit. Returns null when the target is below the bar. */
+export function platesPerSide(target: number, bar: number, plates: number[]): PlatesResult | null {
+  if (!(target >= bar) || bar < 0) return null;
+  let left = Math.round(((target - bar) / 2) * 1000) / 1000;
+  const perSide: PlatesResult["perSide"] = [];
+  for (const plate of plates.slice().sort((a, b) => b - a)) {
+    const count = Math.floor(left / plate + 1e-9);
+    if (count > 0) {
+      perSide.push({ plate, count });
+      left = Math.round((left - count * plate) * 1000) / 1000;
+    }
+  }
+  return { perSide, remainder: Math.round(left * 2 * 1000) / 1000 };
+}
+const csvCell = (v: string | number) => {
+  const t = String(v);
+  return /[",\n]/.test(t) ? `"${t.replaceAll('"', '""')}"` : t;
+};
+/** CSV with one row per completed set (kg, ISO dates), ready for spreadsheets. */
+export function workoutsToCsv(history: Workout[], names: Map<string, string>): string {
+  const rows = [["data", "treino", "exercicio", "serie", "tipo", "carga_kg", "reps", "rpe"]];
+  for (const w of history.slice().sort((a, b) => a.startedAt - b.startedAt)) {
+    const date = new Date(w.startedAt).toISOString();
+    for (const e of w.exercises) {
+      let n = 0;
+      for (const s of e.sets) {
+        if (!s.done) continue;
+        n += 1;
+        rows.push([
+          date,
+          w.name,
+          names.get(e.exerciseId) ?? e.exerciseId,
+          String(n),
+          s.type,
+          String(s.kg),
+          String(s.reps),
+          s.rpe === undefined ? "" : String(s.rpe),
+        ]);
+      }
+    }
+  }
+  return rows.map((r) => r.map(csvCell).join(",")).join("\n");
+}
