@@ -51,6 +51,17 @@ export default defineConfig({
               },
             },
             {
+              urlPattern: ({ url }) =>
+                url.hostname === "raw.githubusercontent.com" &&
+                url.pathname.startsWith("/yuhonas/free-exercise-db/"),
+              handler: "CacheFirst",
+              options: {
+                cacheName: "treino-exercise-media",
+                expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 90 },
+                cacheableResponse: { statuses: [0, 200] },
+              },
+            },
+            {
               urlPattern: ({ url, sameOrigin }) =>
                 sameOrigin && /\/assets\/.*-[\w-]+\.(js|css|woff2)$/.test(url.pathname),
               handler: "CacheFirst",

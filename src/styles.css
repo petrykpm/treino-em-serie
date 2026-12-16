@@ -1725,9 +1725,31 @@ button.previous {
   height: 38px;
   color: var(--primary);
 }
-.exercise-art img {
+.exercise-art {
+  height: 220px;
+}
+.exercise-media {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
+  background: #fff;
+}
+.exercise-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+.exercise-media img[data-on="true"] {
+  opacity: 1;
+}
+.library-symbol {
+  overflow: hidden;
+}
+.library-symbol .exercise-media img {
   object-fit: cover;
 }
 .how-to {

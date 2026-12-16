@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTreino } from "@/lib/repo";
+import { ExerciseMedia } from "./exercise-media";
+import { exerciseFrames } from "@/lib/exercise-media";
 import { pt, number, loadLabel, dateLabel } from "@/i18n/pt-BR";
 import { records } from "@/lib/workout";
 import type { Exercise } from "@/lib/types";
@@ -39,15 +41,9 @@ function About({
   const [blocked, setBlocked] = useState(false);
   return (
     <div>
-      <div className="exercise-art" aria-hidden={!exercise.imageUrl}>
-        {exercise.imageUrl ? (
-          <img src={exercise.imageUrl} alt={exercise.name} loading="lazy" />
-        ) : (
-          <>
-            <Dumbbell />
-            <span>{pt.noImage}</span>
-          </>
-        )}
+      <div className="exercise-art">
+        <ExerciseMedia exercise={exercise} alt={exercise.name} />
+        {!exerciseFrames(exercise).length && <span>{pt.noImage}</span>}
       </div>
       <div className="setting-row">
         <label>{pt.primaryMuscle}</label>

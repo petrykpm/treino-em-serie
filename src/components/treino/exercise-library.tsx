@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Dumbbell, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTreino } from "@/lib/repo";
+import { ExerciseMedia } from "./exercise-media";
 import { pt } from "@/i18n/pt-BR";
 import type { Exercise } from "@/lib/types";
 import { PageHeading, Sheet, Empty } from "./common";
@@ -56,7 +57,7 @@ export function ExerciseLibrary() {
       {list.map((e) => (
         <Button variant="ghost" className="library-row" key={e.id} onClick={() => setDetail(e)}>
           <span className="library-symbol">
-            <Dumbbell />
+            <ExerciseMedia exercise={e} animate={false} />
           </span>
           <span className="row-main">
             <h3>{e.name}</h3>
