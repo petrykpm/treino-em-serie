@@ -84,7 +84,10 @@ export async function setNewPassword(password: string) {
   if (!supabase) return "unavailable";
   const { error } = await supabase.auth.updateUser({ password });
   if (error) return error.message;
+  // Encerra a sessão temporária do link: o usuário entra de novo com a senha nova.
+  // Os dados locais ficam (é a mesma conta), por isso não usa signOut() do app.
   useAuth.setState({ recovery: false });
+  await supabase.auth.signOut();
   return null;
 }
 

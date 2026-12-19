@@ -111,6 +111,7 @@ export const pt = {
     nudgeCta: "Criar conta",
     invalid: "E-mail ou senha incorretos.",
     forgot: "Esqueci minha senha",
+    passwordChanged: "Senha alterada! Entre com a nova senha.",
     resetSent: "Se esse e-mail tiver conta, enviamos um link para redefinir a senha.",
     newPasswordTitle: "Defina uma nova senha",
     newPassword: "Nova senha (mín. 6 caracteres)",

@@ -50,8 +50,11 @@ export function AccountSection() {
     setBusy(true);
     const res = await setNewPassword(password);
     setBusy(false);
-    setMsg(res);
-    if (!res) setPassword("");
+    setMsg(res ?? a.passwordChanged);
+    if (!res) {
+      setPassword("");
+      setMode("in");
+    }
   };
   const leave = async () => {
     setBusy(true);
