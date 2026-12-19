@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import {
   Dumbbell,
   House,
@@ -15,7 +15,7 @@ import {
 import { useTreino } from "@/lib/repo";
 import { pt, clock } from "@/i18n/pt-BR";
 import { setupOffline } from "@/lib/pwa";
-import { useAuthBootstrap } from "@/lib/auth";
+import { useAuth, useAuthBootstrap } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 export function useNow() {
   const [now, setNow] = useState(0);
@@ -38,6 +38,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const store = useTreino();
   const now = useNow();
   useAuthBootstrap();
+  // O link de "esqueci minha senha" pode cair em qualquer página (o Supabase usa o Site URL
+  // quando o redirecionamento não está liberado): leva sempre para a tela de nova senha.
+  const recovery = useAuth((a) => a.recovery);
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (recovery && pathname !== "/perfil") void navigate({ to: "/perfil" });
+  }, [recovery, pathname, navigate]);
   useEffect(() => {
     store.hydrate();
     void setupOffline().catch(() => {});
