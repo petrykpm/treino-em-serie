@@ -8,6 +8,14 @@ interface Meta {
   lastPull: string | null;
   synced: Synced;
 }
+/** Id do usuário da última sincronização neste aparelho (se houver). */
+function storedUser(): string | null {
+  try {
+    return (JSON.parse(localStorage.getItem(META) ?? "null") as Meta | null)?.userId ?? null;
+  } catch {
+    return null;
+  }
+}
 function readMeta(userId: string): Meta {
   try {
     const m = JSON.parse(localStorage.getItem(META) ?? "null") as Meta | null;
@@ -38,6 +46,12 @@ let inflight: Promise<void> | null = null;
 
 async function run(userId: string) {
   if (!supabase) return;
+  // Outra conta neste aparelho: nunca misturar os dados locais da anterior com a nova.
+  const previous = storedUser();
+  if (previous && previous !== userId) {
+    useTreino.getState().wipe();
+    clearSyncMeta();
+  }
   const meta = readMeta(userId);
 
   // 1) baixar o que mudou no servidor
@@ -55,7 +69,10 @@ async function run(userId: string) {
       const s = useTreino.getState();
       const res = applyRows(s, rows, meta.synced);
       meta.synced = res.synced;
-      if (res.changed) s.save(res.patch);
+      if (res.changed) {
+        s.save(res.patch);
+        if (res.activeSheetId) useTreino.getState().activateSheet(res.activeSheetId);
+      }
       meta.lastPull = rows[rows.length - 1]!.updated_at;
       writeMeta(meta);
     }

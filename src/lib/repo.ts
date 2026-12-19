@@ -67,6 +67,8 @@ interface Store extends LocalData {
   updateWorkout: (workout: Workout) => void;
   removeWorkout: (id: string) => Workout | undefined;
   restoreWorkout: (workout: Workout) => void;
+  /** Apaga tudo o que está neste aparelho e volta ao estado inicial (usado ao sair da conta). */
+  wipe: () => void;
   saveExercise: (exercise: Exercise) => void;
   removeExercise: (id: string) => boolean;
 }
@@ -297,6 +299,16 @@ export const useTreino = create<Store>((set, get) => ({
         ...(sheet.days ? { days: sheet.days } : {}),
       },
     });
+  },
+  wipe: () => {
+    try {
+      localStorage.removeItem(KEY);
+      localStorage.removeItem(CATALOG_KEY);
+    } catch {
+      /* ignora */
+    }
+    get().save({ ...seed(), exercises: mockExercises });
+    void mergeCatalog(get);
   },
   updateWorkout: (workout) =>
     get().save({ history: get().history.map((w) => (w.id === workout.id ? workout : w)) }),
