@@ -1,7 +1,16 @@
 import type { LocalData } from "./repo";
-import type { Exercise, Measurement, TrainingFolder, TrainingSheet, Workout } from "./types";
+import type {
+  Exercise,
+  Measurement,
+  Settings,
+  TrainingFolder,
+  TrainingSheet,
+  UserProfile,
+  Workout,
+} from "./types";
 
-export type Kind = "workout" | "sheet" | "folder" | "measurement" | "exercise";
+export type Kind = "workout" | "sheet" | "folder" | "measurement" | "exercise" | "prefs";
+export const PREFS_ID = "me";
 export interface Item {
   kind: Kind;
   id: string;
@@ -16,7 +25,17 @@ export interface Row {
   updated_at: string;
 }
 export type Synced = Record<string, string>;
-type Data = Pick<LocalData, "history" | "sheets" | "folders" | "measurements" | "exercises">;
+type Data = Pick<
+  LocalData,
+  "history" | "sheets" | "folders" | "measurements" | "exercises" | "profile" | "settings"
+> & { plan: { id: string } };
+/** Dados preferenciais sincronizados como um único item. */
+export interface Prefs {
+  id: string;
+  profile: UserProfile;
+  settings: Settings;
+  activeSheetId: string | null;
+}
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isSyncId = (id: string) => UUID.test(id);
@@ -52,6 +71,18 @@ export function toItems(d: Data): Map<string, Item> {
   d.folders.forEach((x) => add("folder", x.id, x));
   d.measurements.forEach((x) => add("measurement", x.id, x));
   d.exercises.filter((x) => x.isCustom).forEach((x) => add("exercise", x.id, x));
+  const prefs: Prefs = {
+    id: PREFS_ID,
+    profile: d.profile,
+    settings: d.settings,
+    activeSheetId: isSyncId(d.plan.id) ? d.plan.id : null,
+  };
+  out.set(itemKey("prefs", PREFS_ID), {
+    kind: "prefs",
+    id: PREFS_ID,
+    data: prefs,
+    hash: hashOf(prefs),
+  });
   return out;
 }
 
@@ -75,6 +106,8 @@ function valid(kind: Kind, id: string, v: unknown): boolean {
       return typeof v["date"] === "number";
     case "exercise":
       return typeof v["name"] === "string";
+    case "prefs":
+      return isObj(v["profile"]) && isObj(v["settings"]);
   }
 }
 
@@ -92,7 +125,13 @@ export function applyRows(
   d: Data,
   rows: Row[],
   synced: Synced,
-): { patch: Partial<Data>; synced: Synced; changed: boolean } {
+): {
+  patch: Partial<Omit<Data, "plan">>;
+  activeSheetId: string | null | undefined;
+  synced: Synced;
+  changed: boolean;
+} {
+  let activeSheetId: string | null | undefined;
   let cur: Data = { ...d };
   const next: Synced = { ...synced };
   let changed = false;
@@ -100,7 +139,11 @@ export function applyRows(
   for (const row of ordered) {
     const k = itemKey(row.kind, row.id);
     const local = toItems(cur).get(k);
-    if (local && local.hash !== next[k]) continue; // alteração local pendente
+    // Preferências nunca enviadas deste aparelho não contam como "pendentes": o que já está
+    // na nuvem vence, para um aparelho novo não sobrescrever suas configurações.
+    const pending =
+      local && local.hash !== next[k] && (row.kind !== "prefs" || next[k] !== undefined);
+    if (pending) continue; // alteração local pendente
     if (row.deleted_at) {
       if (!local) {
         delete next[k];
@@ -115,6 +158,15 @@ export function applyRows(
         exercises: cur.exercises.filter((x) => itemKey("exercise", x.id) !== k || !x.isCustom),
       };
       delete next[k];
+      changed = true;
+      continue;
+    }
+    if (row.kind === "prefs") {
+      if (row.id !== PREFS_ID || !valid("prefs", row.id, row.data)) continue;
+      const p = row.data as Prefs;
+      cur = { ...cur, profile: p.profile, settings: { ...cur.settings, ...p.settings } };
+      activeSheetId = p.activeSheetId;
+      next[k] = toItems(cur).get(k)?.hash ?? "";
       changed = true;
       continue;
     }
@@ -149,7 +201,10 @@ export function applyRows(
       folders: cur.folders,
       measurements: cur.measurements,
       exercises: cur.exercises,
+      profile: cur.profile,
+      settings: cur.settings,
     },
+    activeSheetId,
     synced: next,
     changed,
   };

@@ -11,12 +11,15 @@ interface Auth {
   ready: boolean;
   sync: SyncState;
   lastSync: number | null;
+  /** Chegou pelo link "esqueci minha senha": falta definir a nova senha. */
+  recovery: boolean;
 }
 export const useAuth = create<Auth>(() => ({
   user: null,
   ready: false,
   sync: "idle",
   lastSync: null,
+  recovery: false,
 }));
 export const authAvailable = () => supabase !== null;
 
@@ -52,9 +55,37 @@ export async function signUp(email: string, password: string) {
   if (error) return error.message;
   return data.session ? null : "confirm";
 }
-export async function signOut() {
-  clearSyncMeta();
+/**
+ * Envia o que estiver pendente, sai e apaga os dados deste aparelho (continuam na nuvem).
+ * Retorna "sync" se não deu pra enviar (sem internet): nada é apagado nesse caso.
+ */
+export async function signOut(): Promise<"sync" | null> {
+  const user = useAuth.getState().user;
+  if (user) {
+    try {
+      await syncNow(user.id);
+    } catch {
+      return "sync";
+    }
+  }
   await supabase?.auth.signOut();
+  clearSyncMeta();
+  useTreino.getState().wipe();
+  return null;
+}
+export async function requestPasswordReset(email: string) {
+  if (!supabase) return "unavailable";
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/perfil`,
+  });
+  return error ? error.message : null;
+}
+export async function setNewPassword(password: string) {
+  if (!supabase) return "unavailable";
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) return error.message;
+  useAuth.setState({ recovery: false });
+  return null;
 }
 
 /** Liga sessão + sincronização automática. Chamado uma vez no shell. */
@@ -73,7 +104,8 @@ export function useAuthBootstrap() {
       useAuth.setState({ user: data.session?.user ?? null, ready: true });
       if (data.session) void runSync();
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") useAuth.setState({ recovery: true });
       const prev = useAuth.getState().user?.id;
       useAuth.setState({ user: session?.user ?? null, ready: true });
       if (session?.user && session.user.id !== prev) setTimeout(() => void runSync(), 0);
