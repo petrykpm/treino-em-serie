@@ -1,6 +1,10 @@
 // Gerado de free-exercise-db (domínio público, Unlicense) — nomes traduzidos para pt-BR.
 // [id, nome, músculo, equipamento, secundários, tipo de registro, imagem]
 import type { Exercise, TrackingType } from "@/lib/types";
+import steps from "./catalog-instructions.json";
+
+/** Passos em pt-BR, preenchidos aos poucos (scripts/instructions.py). */
+const instructions: Record<string, string[]> = steps;
 
 type Row = [string, string, string, string, string[], TrackingType, string];
 const IMG = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
@@ -6767,6 +6771,7 @@ export const catalogExercises: Exercise[] = rows.map(
     equipment,
     trackingType,
     ...(img ? { imageUrl: IMG + img } : {}),
+    ...(instructions[id] ? { instructions: instructions[id] } : {}),
     isCustom: false,
   }),
 );
