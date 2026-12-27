@@ -1,1 +1,414 @@
-{}
+{
+  "3_4_Sit-Up": [
+    "Deite-se no chão com os joelhos flexionados e prenda os pés.",
+    "Coloque as mãos atrás ou ao lado da cabeça, com as costas no chão. Essa é a posição inicial.",
+    "Flexione o quadril e a coluna para levar o tronco em direção aos joelhos.",
+    "No topo da contração, o tronco fica perpendicular ao chão. Desça apenas ¾ do caminho.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Air_Bike": [
+    "Deite-se de costas, lombar colada ao chão, mãos ao lado da cabeça (sem forçar o pescoço) e eleve os ombros em posição de abdominal.",
+    "Leve os joelhos para cima, com as pernas inferiores paralelas ao chão. Essa é a posição inicial.",
+    "Pedale devagar: estenda a perna direita e traga o joelho esquerdo, aproximando o cotovelo direito dele. Expire.",
+    "Volte à posição inicial inspirando e faça o mesmo para o outro lado, cotovelo esquerdo com joelho direito.",
+    "Continue alternando até completar as repetições de cada lado."
+  ],
+  "Alternate_Hammer_Curl": [
+    "Em pé, com o tronco ereto, segure um halter em cada mão com os braços estendidos e os cotovelos junto ao corpo, palmas voltadas para o tronco.",
+    "Mantendo o braço parado, suba o halter direito contraindo o bíceps e expirando, até a altura do ombro. Segure 1 segundo.",
+    "Só o antebraço se move. Desça devagar até a posição inicial, inspirando.",
+    "Repita com o braço esquerdo; isso conta como uma repetição.",
+    "Continue alternando pelo número recomendado de repetições."
+  ],
+  "Alternate_Heel_Touchers": [
+    "Deite-se com os joelhos flexionados e os pés no chão, afastados cerca de 45–60 cm, e os braços estendidos ao lado do corpo.",
+    "Faça uma flexão de tronco de 8–10 cm para a direita e toque o calcanhar direito, segurando a contração por 1 segundo. Expire.",
+    "Volte devagar à posição inicial, inspirando.",
+    "Faça o mesmo para a esquerda, tocando o calcanhar esquerdo. Tocar os dois conta como 1 repetição.",
+    "Continue alternando os lados até completar as repetições."
+  ],
+  "Alternate_Incline_Dumbbell_Curl": [
+    "Sente-se em um banco inclinado com um halter em cada mão, braços estendidos e cotovelos junto ao tronco. Essa é a posição inicial.",
+    "Com o braço parado, suba o halter direito contraindo o bíceps e expirando, girando a palma para cima até a altura do ombro. Segure 1 segundo.",
+    "Desça devagar até a posição inicial, inspirando. Só o antebraço deve se mover.",
+    "Repita com a mão esquerda; isso conta como uma repetição.",
+    "Continue alternando pelo número recomendado de repetições."
+  ],
+  "Alternating_Cable_Shoulder_Press": [
+    "Posicione as polias na parte de baixo da torre e escolha uma carga adequada.",
+    "Segure os cabos na altura dos ombros, com as palmas voltadas para a frente. Essa é a posição inicial.",
+    "Com a cabeça e o peito erguidos, estenda o cotovelo para empurrar um lado acima da cabeça.",
+    "Após uma pausa no topo, volte à posição inicial e repita com o outro lado."
+  ],
+  "Alternating_Deltoid_Raise": [
+    "Em pé, segure um par de halteres ao lado do corpo.",
+    "Com os cotovelos levemente flexionados, eleve os halteres à frente até a altura dos ombros, sem balançar o corpo.",
+    "Volte os halteres para o lado do corpo.",
+    "Na repetição seguinte, eleve os halteres lateralmente até a altura dos ombros.",
+    "Volte à posição inicial e continue alternando entre elevação frontal e lateral."
+  ],
+  "Anti-Gravity_Press": [
+    "Coloque uma barra no chão, atrás da cabeça de um banco inclinado.",
+    "Deite-se de bruços no banco, pegue a barra com pegada pronada e flexione os cotovelos, como uma rosca inversa, trazendo-a perto do peito. Posição inicial.",
+    "Empurre a barra à frente da cabeça estendendo os cotovelos, mantendo os braços paralelos ao chão.",
+    "Volte à posição inicial e repita para completar a série."
+  ],
+  "Barbell_Curl": [
+    "Em pé, com o tronco ereto, segure uma barra com pegada na largura dos ombros, palmas para a frente e cotovelos junto ao tronco.",
+    "Com os braços parados, suba a barra contraindo o bíceps e expirando. Só os antebraços se movem.",
+    "Suba até o bíceps contrair totalmente e a barra ficar na altura dos ombros. Segure 1 segundo apertando o bíceps.",
+    "Desça a barra devagar até a posição inicial, inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Barbell_Curls_Lying_Against_An_Incline": [
+    "Deite-se apoiado em um banco inclinado, com os braços segurando a barra, pendurados na horizontal. Essa é a posição inicial.",
+    "Com os braços parados, suba a barra o máximo possível apertando o bíceps e expirando. Só os antebraços se movem, sem balançar.",
+    "Após 1 segundo de contração, desça devagar inspirando, estendendo totalmente os braços.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Barbell_Incline_Bench_Press_-_Medium_Grip": [
+    "Deite-se no banco inclinado, pegue a barra no suporte com pegada média e segure-a sobre você com os braços estendidos. Posição inicial.",
+    "Inspirando, desça devagar até a barra tocar a parte superior do peito.",
+    "Após 1 segundo de pausa, empurre a barra de volta expirando, usando o peito. Estenda os braços e aperte o peitoral. Descer deve levar o dobro do tempo de subir.",
+    "Repita pelo número prescrito de repetições.",
+    "Ao terminar, devolva a barra ao suporte."
+  ],
+  "Barbell_Incline_Shoulder_Raise": [
+    "Deite-se no banco inclinado, pegue a barra no suporte com pegada um pouco mais larga que os ombros e segure-a sobre você, braços estendidos. Posição inicial.",
+    "Mantendo os braços retos, eleve a barra protraindo as escápulas, tirando os ombros do banco, enquanto expira.",
+    "Volte à posição inicial inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Barbell_Rear_Delt_Row": [
+    "Em pé, segure a barra com pegada pronada e mais larga que os ombros.",
+    "Flexione levemente os joelhos e incline o tronco, mantendo a curvatura natural das costas, até ficar paralelo ao chão. Abra os cotovelos para os lados, formando um \"T\" com o tronco.",
+    "Mantendo os braços perpendiculares ao tronco, puxe a barra até a parte superior do peito, contraindo o deltoide posterior e expirando. Não use o bíceps.",
+    "Volte devagar à posição inicial, inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Barbell_Seated_Calf_Raise": [
+    "Coloque um step de cerca de 30 cm à frente de um banco reto.",
+    "Sente-se no banco e apoie a ponta dos pés no step.",
+    "Peça a alguém que posicione a barra sobre suas coxas, cerca de 8 cm acima dos joelhos, e a segure. Posição inicial.",
+    "Suba na ponta dos pés o máximo possível, contraindo as panturrilhas e expirando.",
+    "Após 1 segundo de contração, desça devagar, alongando bem as panturrilhas.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Barbell_Shrug": [
+    "Em pé, com os pés na largura dos ombros, segure a barra à frente com pegada pronada, um pouco mais larga que os ombros. Pode usar munhequeiras.",
+    "Eleve os ombros o máximo possível, expirando, e segure a contração por 1 segundo. Não use o bíceps para levantar a barra.",
+    "Volte devagar à posição inicial, inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Barbell_Shrug_Behind_The_Back": [
+    "Em pé, com os pés na largura dos ombros, segure a barra atrás das costas com pegada pronada, um pouco mais larga que os ombros. Pode usar munhequeiras.",
+    "Eleve os ombros o máximo possível, expirando, e segure a contração por 1 segundo. Mantenha os braços sempre estendidos, sem usar o bíceps.",
+    "Volte devagar à posição inicial, inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Barbell_Side_Bend": [
+    "Em pé, com os pés na largura dos ombros, apoie a barra nas costas dos ombros (um pouco abaixo do pescoço).",
+    "Com as costas retas e a cabeça erguida, incline-se só pela cintura para a direita o máximo possível, inspirando. Segure 1 segundo e volte expirando.",
+    "Repita para o lado esquerdo, segurando 1 segundo e voltando à posição inicial.",
+    "Mantenha o resto do corpo parado e repita pelo número recomendado de repetições."
+  ],
+  "Barbell_Side_Split_Squat": [
+    "Em pé, com a barra apoiada nas costas dos ombros, afaste bem as pernas, com o pé da perna ativa apontado para o lado. Posição inicial.",
+    "Desça em direção ao pé voltado para o lado, flexionando joelho e quadril dessa perna e mantendo a outra levemente flexionada. Inspire ao descer.",
+    "Volte estendendo quadril e joelho da perna ativa, expirando.",
+    "Após as repetições recomendadas, repita com a outra perna."
+  ],
+  "Barbell_Squat": [
+    "Prefira fazer dentro do rack por segurança. Ajuste a barra logo abaixo da altura dos ombros, entre debaixo dela e apoie-a nas costas dos ombros, abaixo do pescoço.",
+    "Segure a barra com as duas mãos, tire-a do rack empurrando com as pernas e endireitando o tronco, e dê um passo para trás.",
+    "Posicione os pés na largura dos ombros, pontas levemente para fora, cabeça erguida e costas retas. Essa é a posição inicial.",
+    "Desça devagar flexionando joelhos e quadril, com a postura reta, até o ângulo ficar um pouco menor que 90°. Inspire. Os joelhos não devem passar da ponta dos pés.",
+    "Suba empurrando o chão com os calcanhares, estendendo as pernas e expirando, até a posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Barbell_Walking_Lunge": [
+    "Em pé, com os pés na largura dos ombros e a barra apoiada na parte superior das costas.",
+    "Dê um passo à frente, flexionando os joelhos até o joelho de trás quase tocar o chão. Mantenha o tronco ereto e o joelho da frente alinhado sobre o pé.",
+    "Empurre pelo calcanhar da perna da frente e estenda os dois joelhos para subir.",
+    "Dê um passo à frente com a perna de trás e repita o afundo com a outra perna."
+  ],
+  "Bench_Dips": [
+    "Coloque um banco atrás de você e segure na borda dele com os braços estendidos, na largura dos ombros, de costas para o banco. Pernas estendidas à frente. Posição inicial.",
+    "Desça devagar inspirando, flexionando os cotovelos até um ângulo um pouco menor que 90° entre braço e antebraço. Mantenha os cotovelos junto ao corpo.",
+    "Use o tríceps para subir o corpo de volta à posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Bent-Knee_Hip_Raise": [
+    "Deite-se no chão com os braços ao lado do corpo.",
+    "Flexione os joelhos a cerca de 75° e tire os pés do chão uns 5 cm.",
+    "Usando o abdômen inferior, leve os joelhos em direção ao corpo, mantendo o ângulo, até elevar o quadril do chão, rolando a pelve para trás. Expire.",
+    "Aperte o abdômen no topo por 1 segundo e volte devagar, inspirando, com movimento controlado.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Bent_Over_Barbell_Row": [
+    "Segure a barra com pegada pronada, flexione levemente os joelhos e incline o tronco pela cintura, costas retas, quase paralelo ao chão, com a cabeça erguida. Posição inicial.",
+    "Com o tronco parado, expire e puxe a barra em direção ao corpo, cotovelos junto ao tronco. No topo, aperte as costas e pause brevemente.",
+    "Inspire e desça a barra devagar até a posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": [
+    "Em pé, com um halter em cada mão e um banco inclinado à sua frente.",
+    "Com as costas retas, incline-se até a testa tocar o banco, braços pendurados e palmas voltadas uma para a outra, tronco paralelo ao chão. Posição inicial.",
+    "Com o tronco parado e leve flexão nos cotovelos, eleve os halteres para os lados até os braços ficarem paralelos ao chão, expirando. Não balance o tronco.",
+    "Após 1 segundo de contração no topo, desça devagar até a posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Bent_Over_Low-Pulley_Side_Lateral": [
+    "Escolha a carga e segure a manopla da polia baixa com a mão direita.",
+    "Incline o tronco pela cintura, quase paralelo ao chão, pernas levemente flexionadas e mão esquerda na coxa. O braço direito pende à frente com leve flexão no cotovelo. Posição inicial.",
+    "Eleve o braço direito para o lado, cotovelo levemente flexionado, até ficar paralelo ao chão, na linha da orelha. Expire.",
+    "Desça devagar até a posição inicial, inspirando.",
+    "Repita pelo número de repetições recomendado e depois faça com o outro braço."
+  ],
+  "Bent_Over_One-Arm_Long_Bar_Row": [
+    "Coloque anilhas em uma ponta de uma barra olímpica e prenda a outra ponta em um canto de parede ou use um peso para impedir que escorregue.",
+    "Incline o tronco o mais paralelo ao chão possível, com os joelhos levemente flexionados.",
+    "Segure a barra com uma mão logo atrás das anilhas e apoie a outra mão no joelho. Posição inicial.",
+    "Puxe a barra para cima, cotovelo junto ao corpo, até as anilhas tocarem a parte inferior do peito. Aperte as costas por 1 segundo e expire. Sem balançar o tronco.",
+    "Desça devagar, alongando o dorsal, sem deixar as anilhas tocarem o chão.",
+    "Repita pelo número recomendado de repetições e troque de braço."
+  ],
+  "Bent_Over_Two-Dumbbell_Row": [
+    "Com um halter em cada mão (palmas voltadas para o corpo), flexione levemente os joelhos e incline o tronco, costas retas, quase paralelo ao chão, cabeça erguida. Posição inicial.",
+    "Com o tronco parado, expire e eleve os halteres para os lados, cotovelos junto ao corpo. No topo, aperte as costas por 1 segundo.",
+    "Desça os halteres devagar até a posição inicial, inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Bent_Over_Two-Dumbbell_Row_With_Palms_In": [
+    "Com um halter em cada mão (palmas uma para a outra), flexione levemente os joelhos e incline o tronco, costas retas, quase paralelo ao chão, cabeça erguida. Posição inicial.",
+    "Com o tronco parado, expire e eleve os halteres para os lados, juntando as escápulas. No topo, aperte as costas por 1 segundo.",
+    "Desça os halteres devagar até a posição inicial, inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Body_Tricep_Press": [
+    "Posicione uma barra no rack na altura do peito.",
+    "Em pé, segure a barra com pegada na largura dos ombros e dê um ou dois passos para trás, pés juntos e braços estendidos, apoiando-se na barra. Posição inicial.",
+    "Flexione os cotovelos, descendo o corpo em direção à barra.",
+    "Faça uma pausa e inverta o movimento, estendendo os cotovelos.",
+    "Para progredir do peso corporal, adicione correntes sobre os ombros."
+  ],
+  "Bodyweight_Squat": [
+    "Em pé, com os pés na largura dos ombros. Se quiser, coloque as mãos atrás da cabeça. Posição inicial.",
+    "Inicie o movimento flexionando joelhos e quadril, jogando o quadril para trás.",
+    "Desça até a profundidade máxima que conseguir e volte rápido à posição inicial, mantendo cabeça e peito erguidos e empurrando os joelhos para fora."
+  ],
+  "Bodyweight_Walking_Lunge": [
+    "Em pé, com os pés na largura dos ombros e as mãos na cintura.",
+    "Dê um passo à frente, flexionando os joelhos até o joelho de trás quase tocar o chão. Mantenha o tronco ereto e o joelho da frente alinhado sobre o pé.",
+    "Empurre pelo calcanhar da perna da frente e estenda os dois joelhos para subir.",
+    "Dê um passo à frente com a perna de trás e repita o afundo com a outra perna."
+  ],
+  "Bosu_Ball_Cable_Crunch_With_Side_Bends": [
+    "Prenda uma manopla em cada braço da polia, na posição mais baixa, e coloque uma bola Bosu à frente, no centro do aparelho.",
+    "Deite-se sobre a Bosu com a lombar arqueada em volta da bola e o bumbum perto do chão, sem tocá-lo.",
+    "Com as duas mãos, alcance para trás e segure as manoplas. Afaste bem os pés e estenda os braços à frente, entre os joelhos.",
+    "Mantendo os braços rígidos e alinhados ao cabo, eleve o tronco em movimento de abdominal, sem dobrar os braços.",
+    "Desça devagar até a posição inicial, com o abdômen alongado. Repita até a falha.",
+    "Na falha, mantenha o abdômen firme e erga o tronco até a posição de prancha, com as costas fora da Bosu.",
+    "Com os braços estendidos ao lado do corpo, faça inclinações laterais alternadas, alcançando os calcanhares, para trabalhar os oblíquos."
+  ],
+  "Bottoms_Up": [
+    "Deite-se de costas no chão, com as pernas estendidas e os braços ao lado do corpo. Essa é a posição inicial.",
+    "Leve os joelhos ao peito flexionando quadril e joelhos, depois estenda as pernas para cima, perpendiculares ao chão. Gire e eleve a pelve para tirar o bumbum do chão.",
+    "Após uma breve pausa, volte à posição inicial."
+  ],
+  "Bradford_Rocky_Presses": [
+    "Sentado em um banco de desenvolvimento, segure a barra na altura dos ombros com pegada pronada, mais larga que os ombros (90° entre braço e antebraço). Posição inicial.",
+    "Pegue a barra e eleve-a acima da cabeça, estendendo os braços.",
+    "Desça a barra devagar até atrás da cabeça, inspirando.",
+    "Suba a barra de volta, expirando.",
+    "Desça a barra devagar até a posição inicial, inspirando. Isso é uma repetição.",
+    "Continue alternando assim até completar as repetições recomendadas."
+  ],
+  "Butt-Ups": [
+    "Fique em posição de flexão, mas com os cotovelos apoiados no chão e os antebraços no solo, braços a 90°.",
+    "Arqueie levemente as costas para fora, em vez de mantê-las totalmente retas.",
+    "Eleve o glúteo em direção ao teto, contraindo forte o abdômen para aproximar costelas e quadril, formando uma ponte alta. Expire.",
+    "Volte devagar à posição inicial, inspirando, sem deixar a coluna ceder.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Butt_Lift_Bridge": [
+    "Deite-se de costas no chão, com as mãos ao lado do corpo e os joelhos flexionados, pés na largura dos ombros. Posição inicial.",
+    "Empurrando principalmente com os calcanhares, eleve o quadril mantendo as costas retas. Expire e segure 1 segundo no topo.",
+    "Volte devagar à posição inicial, inspirando."
+  ],
+  "Butterfly": [
+    "Sente-se no aparelho com as costas totalmente apoiadas no encosto.",
+    "Segure as manoplas, com os braços paralelos ao chão; ajuste o aparelho se necessário. Essa é a posição inicial.",
+    "Junte as manoplas devagar, apertando o peito no meio. Expire e segure a contração por 1 segundo.",
+    "Volte devagar à posição inicial inspirando, até alongar bem o peitoral.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Cable_Chest_Press": [
+    "Ajuste a carga, sente-se e segure as manoplas, braços a cerca de 45° do corpo, cabeça e peito erguidos e cotovelos a 90°. Posição inicial.",
+    "Estenda os cotovelos, empurrando as manoplas juntas à frente. Mantenha as escápulas retraídas durante o movimento.",
+    "Após uma pausa na extensão total, volte à posição inicial mantendo tensão nos cabos.",
+    "Também dá para fazer sem apoio das costas, inclinado, declinado ou alternando as mãos."
+  ],
+  "Cable_Crossover": [
+    "Posicione as polias no alto (acima da cabeça), escolha a carga e segure uma manopla em cada mão.",
+    "Dê um passo à frente da linha entre as polias, juntando os braços à frente e com leve inclinação do tronco. Posição inicial.",
+    "Com leve flexão nos cotovelos, abra os braços para os lados em arco amplo até sentir o peitoral alongar. Inspire. Só o ombro se move.",
+    "Volte os braços à posição inicial expirando, pelo mesmo arco.",
+    "Segure 1 segundo na posição inicial e repita pelo número prescrito de repetições."
+  ],
+  "Cable_Crunch": [
+    "Ajoelhe-se abaixo de uma polia alta com corda.",
+    "Segure a corda e abaixe-a até as mãos ficarem ao lado do rosto.",
+    "Flexione levemente o quadril e deixe o peso estender a lombar. Essa é a posição inicial.",
+    "Com o quadril parado, flexione a cintura contraindo o abdômen, levando os cotovelos ao meio das coxas. Expire e segure 1 segundo.",
+    "Volte devagar inspirando, mantendo tensão no abdômen. Não use carga tão pesada que a lombar faça o trabalho.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Cable_Deadlifts": [
+    "Posicione os cabos na parte de baixo das torres, escolha a carga e fique entre as torres.",
+    "Agache flexionando quadril e joelhos até alcançar as manoplas.",
+    "Segure-as e suba empurrando pelos calcanhares, estendendo quadril e joelhos, com as mãos ao lado do corpo. Cabeça e peito erguidos.",
+    "Ao ficar totalmente em pé, volte à posição inicial e repita."
+  ],
+  "Cable_Hammer_Curls_-_Rope_Attachment": [
+    "Prenda uma corda na polia baixa e fique de frente para a máquina, a cerca de 30 cm.",
+    "Segure a corda com pegada neutra (palmas para dentro), em pé, mantendo a curvatura natural das costas e o tronco parado.",
+    "Mantenha os cotovelos junto ao corpo e parados. Só os antebraços se movem. Essa é a posição inicial.",
+    "Suba os braços usando o bíceps, expirando, até o bíceps tocar os antebraços.",
+    "Após 1 segundo de contração apertando o bíceps, volte devagar à posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Cable_Hip_Adduction": [
+    "Fique de frente, ao lado de uma polia baixa, com uma perna perto dela e a outra afastada.",
+    "Prenda a tornozeleira ao cabo e ao tornozelo da perna mais próxima da polia.",
+    "Afaste-se do aparelho com os pés bem abertos e segure a barra de apoio.",
+    "Apoie-se no pé sem tornozeleira e deixe a perna com tornozeleira ser puxada em direção à polia. Posição inicial.",
+    "Leve a perna com tornozeleira à frente da perna de apoio, em direção à linha média do corpo, com os adutores. Expire.",
+    "Volte devagar à posição inicial, inspirando.",
+    "Repita pelas repetições recomendadas e depois faça com a outra perna."
+  ],
+  "Cable_Incline_Pushdown": [
+    "Deite-se em um banco inclinado, de costas para uma polia alta com barra reta.",
+    "Segure a barra acima da cabeça com pegada pronada na largura dos ombros e estenda os braços à frente, com a barra a cerca de 5 cm das coxas. Posição inicial.",
+    "Com os braços parados, leve-os para trás em semicírculo até a barra ficar sobre a cabeça. Inspire.",
+    "Volte devagar à posição inicial usando o dorsal e segure a contração. Expire.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Cable_Incline_Triceps_Extension": [
+    "Deite-se em um banco inclinado, de costas para uma polia alta com barra reta.",
+    "Segure a barra acima da cabeça com pegada pronada fechada (menor que os ombros), cotovelos junto ao corpo, braços a cerca de 25° do chão.",
+    "Com os braços parados, estenda os cotovelos contraindo o tríceps. Expire e segure a contração por 1 segundo.",
+    "Volte devagar à posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Cable_Internal_Rotation": [
+    "Sente-se de lado para uma polia baixa (pernas esticadas ou cruzadas) e segure o puxador com o braço mais próximo do cabo. Pode usar um banco se a altura da polia for ajustável.",
+    "Encoste o cotovelo no corpo, flexionado a 90°, com o antebraço apontando para a polia. Posição inicial.",
+    "Puxe o puxador em direção ao corpo, rotacionando o ombro internamente, até o antebraço cruzar o abdômen, em semicírculo. O antebraço fica perpendicular ao tronco.",
+    "Volte devagar à posição inicial.",
+    "Repita pelas repetições recomendadas e depois faça com o outro braço."
+  ],
+  "Cable_Iron_Cross": [
+    "Posicione as polias no alto, escolha a carga e segure uma manopla em cada mão.",
+    "Fique entre as polias, com os braços abertos para os lados, cabeça e peito erguidos, formando um \"T\". Essa é a posição inicial.",
+    "Com os cotovelos estendidos, puxe os braços para baixo, ao lado do corpo.",
+    "Volte à posição inicial após uma pausa na contração máxima.",
+    "Continue pelo número prescrito de repetições."
+  ],
+  "Cable_Judo_Flip": [
+    "Prenda uma corda em uma torre, na polia mais baixa. Fique de lado para o cabo, pés afastados, e segure a corda com as duas mãos.",
+    "Gire o corpo para longe da polia, levando a corda sobre o ombro como em um golpe de judô.",
+    "Transfira o peso entre os pés enquanto gira e flexiona o tronco, puxando o cabo para baixo.",
+    "Volte à posição inicial e repita até a falha.",
+    "Depois, reposicione-se e repita tudo do outro lado."
+  ],
+  "Cable_Lying_Triceps_Extension": [
+    "Deite-se em um banco reto e segure a barra reta da polia baixa com pegada pronada fechada. É mais fácil se alguém entregar a barra.",
+    "Com os braços estendidos, posicione a barra sobre o tronco, a 90°. Essa é a posição inicial.",
+    "Desça a barra flexionando os cotovelos, com os braços parados, até tocar de leve a testa. Inspire.",
+    "Contraia o tríceps e suba a barra à posição inicial, expirando.",
+    "Segure 1 segundo na contração e repita pelo número recomendado de repetições."
+  ],
+  "Cable_One_Arm_Tricep_Extension": [
+    "Com a mão direita, segure uma manopla da polia alta com pegada supinada (palma para cima), de frente para a pilha de pesos.",
+    "Puxe a manopla para baixo, com o cotovelo travado junto ao corpo e braço e antebraço em ângulo agudo. Pode afastar uma perna para equilibrar. Posição inicial.",
+    "Contraia o tríceps e leve a manopla para baixo, ao lado do corpo, até o braço ficar reto. Expire. Só o antebraço se move.",
+    "Aperte o tríceps e segure 1 segundo na contração.",
+    "Volte devagar à posição inicial.",
+    "Repita pelas repetições recomendadas e depois faça com o outro braço."
+  ],
+  "Cable_Preacher_Curl": [
+    "Posicione um banco Scott a cerca de 60 cm de uma polia e prenda uma barra reta na polia baixa.",
+    "Sente-se no banco com cotovelos e braços apoiados no apoio e peça a alguém que lhe entregue a barra.",
+    "Segure a barra e estenda totalmente os braços sobre o apoio. Essa é a posição inicial.",
+    "Suba a carga em direção aos ombros, apertando forte o bíceps no topo e expirando. Segure 1 segundo.",
+    "Desça devagar até a posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Cable_Rear_Delt_Fly": [
+    "Ajuste as polias acima da cabeça e escolha a carga.",
+    "Segure a polia esquerda com a mão direita e a direita com a esquerda, cruzando os cabos à frente. Posição inicial.",
+    "Inicie o movimento levando os braços para trás e para fora, mantendo-os retos.",
+    "Faça uma pausa no fim do movimento antes de voltar as manoplas à posição inicial."
+  ],
+  "Cable_Reverse_Crunch": [
+    "Prenda uma tornozeleira à polia baixa e coloque um colchonete à frente dela.",
+    "Sente-se com os pés voltados para a polia e prenda o cabo aos tornozelos.",
+    "Deite-se, eleve as pernas com os joelhos a 90°, alinhadas ao cabo. Se não alinhar, ajuste a altura da polia.",
+    "Com as mãos atrás da cabeça, leve os joelhos ao tronco e eleve o quadril do chão.",
+    "Pause, desça o quadril com controle e volte as pernas a 90°, mantendo tensão no abdômen.",
+    "Repita até a falha."
+  ],
+  "Cable_Rope_Overhead_Triceps_Extension": [
+    "Prenda uma corda na polia baixa da máquina.",
+    "Segure a corda com as duas mãos e estenda os braços acima da cabeça com pegada neutra. Cotovelos junto à cabeça e braços perpendiculares ao chão. Posição inicial.",
+    "Desça a corda devagar atrás da cabeça, com os braços parados, inspirando, e pause quando o tríceps estiver totalmente alongado.",
+    "Volte à posição inicial contraindo o tríceps e expirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Cable_Rope_Rear-Delt_Rows": [
+    "Sente-se como em uma remada sentada na polia baixa.",
+    "Prenda uma corda e segure com pegada pronada, braços estendidos e paralelos ao chão, cotovelos abertos.",
+    "Mantenha a lombar ereta e deslize o quadril para trás, joelhos levemente flexionados. Posição inicial.",
+    "Puxe a corda em direção à parte superior do peito, abaixo do pescoço, com cotovelos altos e abertos, até passarem levemente atrás das costas. Expire.",
+    "Volte à posição inicial, com os braços estendidos e ombros alongados à frente, inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Cable_Russian_Twists": [
+    "Prenda uma manopla simples e posicione o cabo na altura média.",
+    "Deite-se sobre uma bola suíça, perpendicular ao cabo e a um braço de distância da polia, com tensão no cabo.",
+    "Segure a manopla com as duas mãos e estenda os braços acima do peito, alinhados à polia. Se não alinhar, ajuste a altura.",
+    "Mantenha o quadril elevado e o abdômen contraído. Gire o tronco para longe da polia em um quarto de volta, com o corpo reto da cabeça aos joelhos.",
+    "Pause e volte devagar à posição inicial, mantendo tensão lateral no cabo.",
+    "Repita até a falha e depois faça do outro lado."
+  ],
+  "Cable_Seated_Crunch": [
+    "Sente-se em um banco reto, de costas para uma polia alta.",
+    "Segure a corda com as duas mãos (palmas voltadas uma para a outra) e apoie-as sobre os ombros. Deixe o peso estender levemente a lombar. Posição inicial.",
+    "Com o quadril parado, flexione a cintura levando os cotovelos em direção ao quadril. Expire.",
+    "Inspirando, volte devagar à posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Cable_Seated_Lateral_Raise": [
+    "Fique entre duas polias baixas opostas, com um banco reto logo atrás de você (lado estreito voltado a você). Escolha a carga de cada polia.",
+    "Sente-se na ponta do banco, com os pés à frente dos joelhos.",
+    "Incline-se à frente, costas retas, apoiando o tronco nas coxas.",
+    "Peça as manoplas a alguém: mão direita na polia esquerda e esquerda na direita, por baixo dos joelhos, braços estendidos, palmas uma para a outra. Posição inicial.",
+    "Com os braços parados, eleve os braços para os lados até ficarem paralelos ao chão, na altura dos ombros. Expire e segure 1 segundo.",
+    "Desça devagar, inspirando, e repita. Mantenha os cotovelos fixos, com leve flexão."
+  ],
+  "Cable_Shoulder_Press": [
+    "Posicione os cabos na parte de baixo das torres e escolha a carga.",
+    "Fique entre as torres, segure os cabos na altura dos ombros, palmas para a frente. Posição inicial.",
+    "Com cabeça e peito erguidos, estenda os cotovelos para empurrar as manoplas acima da cabeça.",
+    "Após uma pausa no topo, volte à posição inicial e repita."
+  ],
+  "Cable_Shrugs": [
+    "Segure uma barra presa à polia baixa com pegada pronada, na largura dos ombros ou um pouco mais.",
+    "Fique em pé, perto da polia, com os braços estendidos à frente segurando a barra. Posição inicial.",
+    "Eleve os ombros o máximo possível, expirando, e segure 1 segundo no topo. Mantenha os braços estendidos, sem usar o bíceps.",
+    "Desça a barra de volta à posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ]
+}
