@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { backupSchema } from "./backup";
 import { mockExercises, mockRoutines, mockPlan, mockProfile, makeMockHistory } from "@/data/mock";
+import { fillInstructions } from "./catalog-merge";
 import { fromRoutine, completedSets, applyLoads } from "./workout";
 import type {
   Workout,
@@ -20,12 +21,16 @@ const CATALOG_KEY = "treino-catalog-v1";
 /** Junta o catálogo (free-exercise-db em pt-BR) uma única vez por aparelho. */
 async function mergeCatalog(get: () => Store) {
   try {
-    if (localStorage.getItem(CATALOG_KEY)) return;
     const { catalogExercises } = await import("@/data/catalog");
-    const have = new Set(get().exercises.map((e) => e.id));
-    const extra = catalogExercises.filter((e) => !have.has(e.id));
-    get().save({ exercises: [...get().exercises, ...extra] });
-    localStorage.setItem(CATALOG_KEY, "1");
+    if (!localStorage.getItem(CATALOG_KEY)) {
+      const have = new Set(get().exercises.map((e) => e.id));
+      const extra = catalogExercises.filter((e) => !have.has(e.id));
+      get().save({ exercises: [...get().exercises, ...extra] });
+      localStorage.setItem(CATALOG_KEY, "1");
+    }
+    // Instruções são traduzidas aos poucos: aparelhos que já têm o catálogo recebem as novas.
+    const filled = fillInstructions(get().exercises, catalogExercises);
+    if (filled) get().save({ exercises: filled });
   } catch {
     /* tenta de novo na próxima abertura */
   }
