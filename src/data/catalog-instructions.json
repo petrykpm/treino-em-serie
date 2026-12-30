@@ -410,5 +410,392 @@
     "Eleve os ombros o máximo possível, expirando, e segure 1 segundo no topo. Mantenha os braços estendidos, sem usar o bíceps.",
     "Desça a barra de volta à posição inicial.",
     "Repita pelo número recomendado de repetições."
+  ],
+  "Cable_Wrist_Curl": [
+    "Posicione um banco reto em frente a uma polia baixa com barra reta.",
+    "Segure a barra com pegada supinada (palmas para cima), na largura dos ombros ou menor, e apoie os antebraços nas coxas, com os punhos para fora dos joelhos.",
+    "Flexione os punhos para cima expirando e mantenha a contração por um segundo.",
+    "Abaixe os punhos lentamente inspirando, até a posição inicial. Os antebraços ficam parados.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Calf-Machine_Shoulder_Shrug": [
+    "Posicione-se no aparelho de panturrilha com as almofadas sobre os ombros, tronco reto e braços estendidos ao lado do corpo.",
+    "Eleve os ombros em direção às orelhas expirando e segure a contração por um segundo.",
+    "Volte lentamente à posição inicial inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Calf_Press": [
+    "Ajuste o assento para que as pernas fiquem levemente flexionadas, com a ponta dos pés firmes na plataforma.",
+    "Escolha a carga, segure as manoplas e estenda os joelhos, mal tirando o peso da pilha, com o tornozelo flexionado e os dedos para cima.",
+    "Empurre a plataforma para baixo, pressionando a ponta dos pés o máximo possível.",
+    "Após uma breve pausa, volte controladamente e repita."
+  ],
+  "Calf_Press_On_The_Leg_Press_Machine": [
+    "Sente-se no leg press e apoie os pés na plataforma, na largura dos ombros. Estenda as pernas sem travar os joelhos.",
+    "Apoie apenas a ponta dos pés e a região anterior da planta na parte baixa da plataforma, com os calcanhares para fora.",
+    "Expire e eleve os calcanhares estendendo os tornozelos ao máximo, contraindo a panturrilha. Mantenha os joelhos parados e segure um segundo.",
+    "Inspire e volte lentamente, baixando os calcanhares até alongar as panturrilhas.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Car_Drivers": [
+    "Em pé, segure uma anilha com as duas mãos nas posições de 3 e 9 horas, com os braços estendidos à frente.",
+    "Gire a anilha o máximo possível para um lado, como se girasse um volante.",
+    "Inverta o movimento, girando até o lado oposto.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Chair_Squat": [
+    "Ajuste a barra na altura adequada, posicione-se sob ela e apoie-a nas costas dos ombros. Retire-a do suporte estendendo as pernas.",
+    "Afaste-se e posicione os pés cerca de 45 cm à frente da barra, na largura dos ombros, com as pontas levemente para fora. Olhe à frente e mantenha a coluna neutra.",
+    "Desça lentamente flexionando os joelhos, com a postura reta e a cabeça erguida, até o ângulo entre coxa e perna passar de 90 graus.",
+    "Expire e suba empurrando o chão com os calcanhares, estendendo os joelhos até a posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Chin-Up": [
+    "Segure a barra fixa com as palmas voltadas para você e pegada mais fechada que a largura dos ombros.",
+    "Com os braços estendidos, mantenha o tronco reto, a lombar levemente arqueada e o peito aberto.",
+    "Expire e puxe o corpo até a cabeça ficar na altura da barra, focando nos bíceps e mantendo os cotovelos junto ao corpo.",
+    "Após um segundo contraindo os bíceps, desça lentamente até estender os braços, inspirando.",
+    "Repita pelo número prescrito de repetições."
+  ],
+  "Close-Grip_Barbell_Bench_Press": [
+    "Deite-se em um banco reto, retire a barra do suporte com pegada fechada (cerca da largura dos ombros) e segure-a sobre você com os braços estendidos.",
+    "Inspire e desça lentamente até sentir a barra no meio do peito, mantendo os cotovelos junto ao tronco para maximizar os tríceps.",
+    "Após uma pausa de um segundo, expire e empurre a barra de volta usando os tríceps, travando os braços e segurando um segundo.",
+    "A descida deve levar pelo menos o dobro do tempo da subida.",
+    "Repita e, ao terminar, recoloque a barra no suporte."
+  ],
+  "Close-Grip_Dumbbell_Press": [
+    "Coloque um halter em pé na ponta de um banco reto.",
+    "Deite-se perpendicularmente ao banco, com apenas os ombros apoiados, quadril abaixo do banco e pés firmes no chão.",
+    "Segure o halter com as duas mãos sobre o peito, braços estendidos, com as palmas na parte interna do halter.",
+    "Desça o halter até o peito.",
+    "Volte à posição inicial estendendo os cotovelos."
+  ],
+  "Close-Grip_EZ-Bar_Curl_with_Band": [
+    "Prenda uma faixa elástica em cada ponta da barra W e pise no meio dela. Em pé, segure a barra com pegada supinada fechada e cotovelos junto ao tronco.",
+    "Mantenha os braços parados e flexione os cotovelos, expirando ao subir o peso.",
+    "Suba até os bíceps contraírem totalmente e a barra ficar na altura dos ombros. Segure um segundo apertando os bíceps.",
+    "Volte lentamente à posição inicial inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Close-Grip_EZ-Bar_Press": [
+    "Deite-se em um banco reto com a barra W carregada.",
+    "Com pegada fechada, segure a barra sobre o tronco com os cotovelos para dentro e os braços perpendiculares ao chão.",
+    "Inspire e desça a barra até a parte inferior do peito, mantendo os cotovelos para dentro.",
+    "Expire e empurre a barra de volta estendendo os cotovelos com os tríceps. Repita."
+  ],
+  "Close-Grip_EZ_Bar_Curl": [
+    "Em pé, com o tronco ereto, segure a barra W na pegada interna. As palmas ficam para frente, levemente inclinadas, e os cotovelos junto ao tronco.",
+    "Com os braços parados, flexione os cotovelos expirando e contraindo os bíceps. Apenas os antebraços se movem.",
+    "Suba até os bíceps contraírem totalmente e a barra ficar na altura dos ombros. Segure um segundo.",
+    "Volte lentamente inspirando e repita pelo número recomendado de repetições."
+  ],
+  "Close-Grip_Front_Lat_Pulldown": [
+    "Sente-se no puxador e ajuste o apoio dos joelhos para que o corpo não suba com a carga.",
+    "Segure a barra com as palmas para frente e pegada mais fechada que a largura dos ombros.",
+    "Incline o tronco cerca de 30 graus, com a lombar levemente arqueada e o peito aberto.",
+    "Expire e puxe a barra até a parte alta do peito, levando ombros e braços para baixo e para trás, contraindo as costas sem usar os antebraços.",
+    "Após um segundo, aproximando as escápulas, volte lentamente inspirando até alongar os dorsais. Repita."
+  ],
+  "Close-Grip_Standing_Barbell_Curl": [
+    "Em pé, segure a barra com as palmas para cima e as mãos a poucos centímetros uma da outra.",
+    "Mantenha o tronco reto, a cabeça erguida, os pés na largura dos ombros e os cotovelos junto ao tronco.",
+    "Suba a barra em arco até os antebraços tocarem os bíceps, expirando e contraindo forte por um segundo. Sem balançar o tronco.",
+    "Volte lentamente inspirando e repita pelo número recomendado de repetições."
+  ],
+  "Cocoons": [
+    "Deite-se de costas no chão com as pernas esticadas e os braços estendidos atrás da cabeça.",
+    "Leve os joelhos ao peito, girando a pelve para tirar os glúteos do chão, e flexione a coluna trazendo os braços à frente, em um abdominal simultâneo.",
+    "Após uma breve pausa, volte à posição inicial."
+  ],
+  "Concentration_Curls": [
+    "Sente-se em um banco com um halter entre as pernas, joelhos flexionados e pés no chão.",
+    "Pegue o halter com o braço direito e apoie a parte de trás do braço na parte interna da coxa, com a palma voltada para frente e o braço estendido.",
+    "Mantenha o braço na coxa e suba o halter em direção ao ombro, sem balançar o tronco. Pause brevemente no topo.",
+    "Abaixe o halter com controle até a posição inicial.",
+    "Repita e depois faça o mesmo com o braço esquerdo."
+  ],
+  "Cross-Body_Crunch": [
+    "Deite-se de costas com os joelhos flexionados em cerca de 60 graus e os pés apoiados no chão.",
+    "Coloque as mãos soltas atrás da cabeça.",
+    "Eleve o tronco levando o cotovelo direito e o ombro em direção ao joelho esquerdo, que sobe ao mesmo tempo. Expire e contraia o abdômen.",
+    "Volte inspirando e repita com o cotovelo esquerdo e o joelho direito, alternando até completar as repetições."
+  ],
+  "Cross_Body_Hammer_Curl": [
+    "Em pé, segure um halter em cada mão ao lado do corpo, com as palmas voltadas para dentro.",
+    "Sem girar o braço, suba o halter direito em direção ao ombro esquerdo expirando. Toque o ombro e segure um segundo.",
+    "Desça lentamente pelo mesmo caminho inspirando e repita com o braço esquerdo.",
+    "Alterne os braços até completar as repetições de cada lado."
+  ],
+  "Crunch_-_Hands_Overhead": [
+    "Deite-se de costas com os joelhos flexionados em cerca de 60 graus e os pés apoiados no chão.",
+    "Estenda os braços acima da cabeça com as palmas cruzadas.",
+    "Eleve o tronco até as escápulas saírem do chão, mantendo os braços alinhados com cabeça, pescoço e ombros. Expire e segure a contração um segundo.",
+    "Desça lentamente inspirando e repita pelo número recomendado de repetições."
+  ],
+  "Crunches": [
+    "Deite-se de costas com os pés no chão, ou apoiados em um banco com os joelhos a 90 graus (pés juntos, pontas voltadas para dentro).",
+    "Coloque as mãos de leve dos lados da cabeça, cotovelos para dentro, sem entrelaçar os dedos atrás da cabeça.",
+    "Pressione a lombar contra o chão e comece a tirar os ombros do chão.",
+    "Expire e contraia forte o abdômen, subindo só cerca de 10 cm, com a lombar no chão. Segure a contração por um segundo, sem usar impulso.",
+    "Desça lentamente inspirando e repita pelo número recomendado de repetições."
+  ],
+  "Dead_Bug": [
+    "Deite-se de costas com os braços estendidos para o teto.",
+    "Eleve os pés, joelhos e quadril a 90 graus.",
+    "Expire forte para baixar as costelas e achatar as costas no chão, girando a pelve para cima e contraindo os glúteos. Mantenha assim durante todo o movimento.",
+    "Estenda uma perna, esticando joelho e quadril, até ficar logo acima do chão, sem deixar a lombar arquear.",
+    "Volte a perna à posição inicial e repita do outro lado, alternando até o fim da série."
+  ],
+  "Decline_Barbell_Bench_Press": [
+    "Prenda as pernas na ponta do banco declinado e deite-se lentamente.",
+    "Retire a barra do suporte com pegada média e segure-a sobre você com os braços travados e perpendiculares ao chão. Peça ajuda de um parceiro para proteger o manguito rotador.",
+    "Inspire e desça lentamente até sentir a barra na parte inferior do peito.",
+    "Após uma pausa, expire e empurre a barra de volta usando o peito, travando os braços e apertando o peitoral por um segundo. A descida deve durar o dobro da subida.",
+    "Repita e, ao terminar, recoloque a barra no suporte."
+  ],
+  "Decline_Dumbbell_Bench_Press": [
+    "Prenda as pernas na ponta do banco declinado e deite-se com um halter em cada mão sobre as coxas, palmas voltadas uma para a outra.",
+    "Leve os halteres à frente, na largura dos ombros, e gire os punhos para que as palmas fiquem voltadas para frente.",
+    "Abaixe os halteres lentamente para as laterais, com controle total e antebraços perpendiculares ao chão.",
+    "Expire e empurre os halteres para cima com o peitoral, travando os braços e apertando o peito por um segundo.",
+    "Desça devagar (o dobro do tempo da subida) e repita pelo número prescrito de repetições."
+  ],
+  "Decline_Dumbbell_Flyes": [
+    "Prenda as pernas na ponta do banco declinado e deite-se com um halter em cada mão sobre as coxas, palmas voltadas uma para a outra.",
+    "Leve os halteres à frente na largura dos ombros, com os braços estendidos e perpendiculares ao chão.",
+    "Com os cotovelos levemente flexionados, abra os braços em arco amplo até sentir alongamento no peito, inspirando. O movimento ocorre só no ombro.",
+    "Retorne pelo mesmo arco apertando o peitoral e expirando.",
+    "Segure um segundo na contração e repita pelo número prescrito de repetições."
+  ],
+  "Decline_Dumbbell_Triceps_Extension": [
+    "Prenda as pernas na ponta do banco declinado e deite-se com um halter em cada mão sobre as coxas, palmas voltadas uma para a outra.",
+    "Leve os halteres à frente na largura dos ombros, com os braços estendidos e perpendiculares ao chão.",
+    "Com os braços parados e cotovelos para dentro, inspire e desça os halteres em semicírculo até os polegares ficarem ao lado das orelhas.",
+    "Expire e volte à posição inicial contraindo os tríceps.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Decline_EZ_Bar_Triceps_Extension": [
+    "Prenda as pernas na ponta do banco declinado e deite-se lentamente.",
+    "Retire a barra W do suporte com pegada fechada e segure-a sobre você, braços travados e cotovelos para dentro. Peça ajuda de um parceiro para proteger o manguito rotador.",
+    "Com os braços parados, inspire e desça a barra em semicírculo até tocar de leve a testa.",
+    "Expire e volte à posição inicial contraindo os tríceps.",
+    "Repita até completar as repetições recomendadas."
+  ],
+  "Decline_Oblique_Crunch": [
+    "Prenda as pernas na ponta do banco declinado e deite-se lentamente.",
+    "Eleve o tronco até ficar a cerca de 35 a 45 graus em relação ao chão.",
+    "Coloque uma mão ao lado da cabeça e a outra sobre a coxa.",
+    "Suba o tronco girando para a esquerda, expirando, até o cotovelo direito tocar o joelho esquerdo. Segure um segundo, com o abdômen firme.",
+    "Desça lentamente inspirando. Ao terminar a série, troque de lado."
+  ],
+  "Decline_Push-Up": [
+    "Fique de bruços no chão com as mãos afastadas cerca de 90 cm e os braços estendidos. Apoie os pés em um caixote ou banco.",
+    "Inspire e desça até o peito quase tocar o chão.",
+    "Expire e empurre o corpo de volta à posição inicial apertando o peitoral.",
+    "Após uma breve pausa no topo, desça novamente e repita quantas vezes for preciso."
+  ],
+  "Decline_Reverse_Crunch": [
+    "Deite-se em um banco declinado e segure a parte de cima do banco com as duas mãos, sem deixar o corpo escorregar.",
+    "Mantenha as pernas paralelas ao chão, juntas, quase estendidas com leve flexão dos joelhos, usando o abdômen.",
+    "Expire e leve as pernas em direção ao tronco, rolando a pelve para trás e tirando o quadril do banco, até os joelhos tocarem o peito.",
+    "Segure a contração por um segundo e volte à posição inicial inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Decline_Smith_Press": [
+    "Coloque um banco declinado sob o Smith e ajuste a barra em altura alcançável deitado, com os braços quase estendidos. Com pegada pronada mais larga que os ombros, destrave a barra e segure-a sobre você.",
+    "Inspire e desça a barra com controle, flexionando os cotovelos, até tocar levemente o tronco.",
+    "Após uma breve pausa, expire e empurre a barra estendendo os cotovelos.",
+    "Repita pelo número prescrito de repetições.",
+    "Ao terminar, trave a barra no suporte."
+  ],
+  "Dip_Machine": [
+    "Sente-se firme no aparelho de paralelas, escolha a carga e segure bem as manoplas.",
+    "Mantenha os cotovelos junto ao corpo, flexionados a 90 graus, para enfatizar os tríceps.",
+    "Expire e estenda os braços para baixo contraindo os tríceps, mantendo uma leve flexão no final para manter a tensão.",
+    "Inspire e volte lentamente à posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Dips_-_Triceps_Version": [
+    "Apoie-se nas barras paralelas com os braços quase estendidos, sustentando o corpo.",
+    "Inspire e desça lentamente, com o tronco ereto e os cotovelos junto ao corpo, até formar 90 graus entre braço e antebraço.",
+    "Expire e empurre o corpo para cima usando os tríceps até a posição inicial.",
+    "Repita pelo número prescrito de repetições."
+  ],
+  "Dumbbell_Alternate_Bicep_Curl": [
+    "Em pé, com o tronco ereto, segure um halter em cada mão com os braços estendidos, cotovelos junto ao tronco e palmas voltadas para as coxas.",
+    "Com o braço parado, suba o halter direito girando a palma para frente, expirando, até os bíceps contraírem totalmente e o halter ficar na altura do ombro. Segure um segundo.",
+    "Desça lentamente inspirando, girando a palma de volta para as coxas.",
+    "Repita com o braço esquerdo (isso conta como uma repetição).",
+    "Continue alternando pelo número recomendado de repetições."
+  ],
+  "Dumbbell_Bench_Press": [
+    "Deite-se em um banco reto com um halter em cada mão sobre as coxas, palmas voltadas uma para a outra.",
+    "Use as coxas para ajudar a subir os halteres, um de cada vez, e segure-os à frente na largura dos ombros.",
+    "Gire os punhos para as palmas ficarem voltadas para frente. Os halteres ficam ao lado do peito, com 90 graus entre braço e antebraço, sob controle total.",
+    "Expire e empurre os halteres para cima com o peito, travando os braços e apertando o peitoral por um segundo.",
+    "Desça devagar (cerca do dobro do tempo da subida) e repita pelo número prescrito de repetições."
+  ],
+  "Dumbbell_Bench_Press_with_Neutral_Grip": [
+    "Pegue um halter em cada mão e deite-se em um banco reto, com os pés no chão e as escápulas retraídas.",
+    "Com pegada neutra (palmas voltadas uma para a outra), comece com os braços estendidos sobre você, perpendiculares ao chão.",
+    "Flexione os cotovelos, baixando os braços para as laterais, até os halteres chegarem ao tronco.",
+    "Faça uma pausa, estenda os cotovelos e volte à posição inicial."
+  ],
+  "Dumbbell_Bicep_Curl": [
+    "Em pé, segure um halter em cada mão com os braços estendidos, cotovelos junto ao tronco e palmas voltadas para frente.",
+    "Com os braços parados, expire e suba os halteres contraindo os bíceps até ficarem na altura dos ombros. Faça uma breve pausa apertando os bíceps.",
+    "Inspire e abaixe lentamente os halteres até a posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Dumbbell_Flyes": [
+    "Deite-se em um banco reto com um halter em cada mão sobre as coxas, palmas voltadas uma para a outra.",
+    "Use as coxas para subir os halteres, um de cada vez, e segure-os à frente na largura dos ombros, parando logo antes de travar os cotovelos.",
+    "Com os cotovelos levemente flexionados, abra os braços em arco amplo até sentir alongamento no peito, inspirando. O movimento ocorre só no ombro.",
+    "Retorne pelo mesmo arco apertando o peitoral e expirando. Segure um segundo e repita pelo número prescrito de repetições."
+  ],
+  "Dumbbell_Incline_Row": [
+    "Com pegada neutra, apoie o peito em um banco inclinado.",
+    "Segure um halter em cada mão, palmas voltadas uma para a outra, com os braços estendidos.",
+    "Retraia as escápulas e flexione os cotovelos, remando os halteres para as laterais do corpo.",
+    "Pause no topo e volte à posição inicial."
+  ],
+  "Dumbbell_Incline_Shoulder_Raise": [
+    "Sente-se em um banco inclinado com um halter em cada mão sobre as coxas.",
+    "Eleve as pernas para impulsionar os halteres até os ombros e recline-se. Posicione-os acima dos ombros, braços estendidos, palmas para frente.",
+    "Com os braços retos e travados, expire e eleve os ombros do banco, empurrando os halteres para cima.",
+    "Volte à posição inicial inspirando.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Dumbbell_Lunges": [
+    "Em pé, com o tronco ereto, segure um halter em cada mão ao lado do corpo.",
+    "Dê um passo à frente com a perna direita, cerca de 60 cm, e desça mantendo o tronco ereto e o equilíbrio, inspirando. Não deixe o joelho passar da ponta do pé; a canela da frente fica perpendicular ao chão.",
+    "Empurre com o calcanhar e volte à posição inicial expirando.",
+    "Repita pelo número recomendado de repetições e depois faça com a perna esquerda."
+  ],
+  "Dumbbell_Raise": [
+    "Em pé, segure um halter em cada mão ao lado das coxas, palmas voltadas para trás, braços estendidos com leve flexão dos cotovelos e costas retas.",
+    "Expire e eleve os halteres pelas laterais com os ombros, até quase a altura do queixo. Os cotovelos conduzem o movimento e ficam sempre acima dos antebraços. Pause um segundo no topo.",
+    "Abaixe os halteres lentamente inspirando, sem balançar o tronco.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Dumbbell_Scaption": [
+    "Este exercício corretivo fortalece os estabilizadores da escápula. Segure um halter leve em cada mão ao lado do corpo, com os polegares para cima.",
+    "Eleve os braços à frente, cerca de 30 graus fora do eixo central, mantendo-os totalmente estendidos.",
+    "Suba até os braços ficarem paralelos ao chão e volte à posição inicial."
+  ],
+  "Dumbbell_Seated_One-Leg_Calf_Raise": [
+    "Coloque um bloco no chão, a cerca de 30 cm de um banco reto.",
+    "Sente-se no banco e apoie um halter na coxa esquerda, cerca de 7 cm acima do joelho.",
+    "Apoie a ponta do pé esquerdo no bloco.",
+    "Expire e eleve o calcanhar o máximo possível, contraindo a panturrilha. Segure um segundo.",
+    "Volte lentamente alongando ao máximo. Repita e depois troque para a perna direita."
+  ],
+  "Dumbbell_Shrug": [
+    "Em pé, segure um halter em cada mão com as palmas voltadas para o corpo e os braços estendidos.",
+    "Expire e eleve os ombros o máximo possível, segurando a contração no topo por um segundo. Mantenha os braços estendidos, sem usar os bíceps.",
+    "Abaixe os halteres até a posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Dumbbell_Side_Bend": [
+    "Em pé, com os pés na largura dos ombros, segure um halter na mão esquerda (palma voltada para o corpo) e apoie a mão direita na cintura.",
+    "Com as costas retas e a cabeça erguida, incline o tronco para a direita apenas na cintura, o máximo possível, inspirando. Segure um segundo e volte expirando.",
+    "Repita para o lado esquerdo, segurando um segundo.",
+    "Faça o número recomendado de repetições e depois troque de mão."
+  ],
+  "Dumbbell_Squat": [
+    "Em pé, segure um halter em cada mão, com as palmas voltadas para as laterais das pernas.",
+    "Afaste os pés na largura dos ombros, com as pontas levemente para fora. Mantenha a cabeça erguida e as costas retas.",
+    "Desça lentamente flexionando os joelhos, com postura reta, até as coxas ficarem paralelas ao chão. Os joelhos não devem passar da linha dos dedos dos pés.",
+    "Expire e suba empurrando o chão principalmente com os calcanhares, estendendo as pernas.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Dumbbell_Tricep_Extension_-Pronated_Grip": [
+    "Deite-se em um banco reto segurando dois halteres sobre os ombros, braços estendidos e perpendiculares ao tronco e ao chão.",
+    "Mantenha as palmas voltadas para frente e os cotovelos para dentro.",
+    "Inspire e abaixe os halteres lentamente até perto das orelhas, com os braços parados e cotovelos para dentro.",
+    "Expire e use os tríceps para voltar à posição inicial."
+  ],
+  "EZ-Bar_Curl": [
+    "Em pé, segure a barra W na pegada externa larga, com as palmas para frente, levemente inclinadas, e os cotovelos junto ao tronco.",
+    "Com os braços parados, expire e suba a barra contraindo os bíceps. Apenas os antebraços se movem.",
+    "Suba até os bíceps contraírem totalmente e a barra ficar na altura dos ombros. Segure um momento apertando os bíceps.",
+    "Inspire e abaixe lentamente até a posição inicial. Repita pelo número recomendado de repetições."
+  ],
+  "EZ-Bar_Skullcrusher": [
+    "Deite-se no banco, segure a barra W com pegada fechada e cotovelos para dentro, braços perpendiculares ao chão.",
+    "Com os braços parados, inspire e desça a barra flexionando os cotovelos. Pause quando a barra estiver sobre a testa.",
+    "Expire e volte à posição inicial estendendo os cotovelos.",
+    "Repita."
+  ],
+  "Elbow_to_Knee": [
+    "Deite-se no chão, cruzando a perna direita sobre o joelho esquerdo flexionado. Entrelace as mãos atrás da cabeça, com as escápulas no chão.",
+    "Flexione a coluna e gire o tronco para levar o cotovelo esquerdo ao joelho direito.",
+    "Volte à posição inicial e repita o número desejado de repetições antes de trocar de lado."
+  ],
+  "External_Rotation": [
+    "Deite-se de lado em um banco reto, com um halter em uma mão e a outra mão sobre o banco para apoiar a cabeça.",
+    "Flexione o cotovelo do braço com o halter a 90 graus, mantendo o braço junto ao tronco. O antebraço fica à sua frente, paralelo ao chão e perpendicular ao tronco.",
+    "Expire e gire o antebraço para fora, levantando o halter em semicírculo, mantendo os 90 graus no cotovelo, até o antebraço ficar perpendicular ao chão. Segure um segundo.",
+    "Inspire e volte lentamente à posição inicial.",
+    "Repita pelo número recomendado de repetições e troque de braço."
+  ],
+  "External_Rotation_with_Cable": [
+    "Ajuste a polia na altura do cotovelo. Fique de lado, com o lado esquerdo voltado para a polia, a cerca de 60 cm.",
+    "Segure a manopla com a mão direita e mantenha o cotovelo firme junto ao corpo (pode prender uma toalha ou rolo de espuma com o cotovelo).",
+    "Com o cotovelo a 90 graus e a mão cruzando a frente do tronco, essa é a posição inicial.",
+    "Gire o braço para fora, em movimento de backhand, mantendo o cotovelo no lugar."
+  ],
+  "Finger_Curls": [
+    "Segure uma barra com as duas mãos, palmas para cima, na largura dos ombros.",
+    "Apoie os pés no chão, um pouco mais afastados que a largura dos ombros.",
+    "Abaixe a barra o máximo possível estendendo os dedos, deixando-a rolar pelas mãos e segurando-a com a última articulação dos dedos.",
+    "Expire e suba a barra o máximo possível fechando as mãos. Segure a contração no topo."
+  ],
+  "Flat_Bench_Leg_Pull-In": [
+    "Deite-se em um colchonete ou banco reto, com as pernas para fora da ponta.",
+    "Coloque as mãos sob os glúteos com as palmas para baixo, ou segure o banco pelas laterais. Estenda as pernas.",
+    "Expire, flexione os joelhos e traga as coxas ao abdômen até os joelhos ficarem perto do peito. Segure um segundo.",
+    "Inspire e volte lentamente à posição inicial.",
+    "Repita pelo número recomendado de repetições."
+  ],
+  "Flat_Bench_Lying_Leg_Raise": [
+    "Deite-se de costas em um banco reto, com as pernas estendidas para fora da ponta.",
+    "Coloque as mãos sob os glúteos com as palmas para baixo, ou segure as laterais do banco.",
+    "Com as pernas o mais retas possível (joelhos levemente flexionados e travados), expire e eleve-as até formar 90 graus com o chão. Segure um segundo.",
+    "Inspire e abaixe as pernas lentamente até a posição inicial."
+  ],
+  "Flexor_Incline_Dumbbell_Curls": [
+    "Segure o halter mais pelo lado distante de você, deixando mais peso do lado próximo. Faça a rosca inclinada mantendo os punhos o mais para trás possível, para aliviar a tensão neles.",
+    "Sente-se em um banco inclinado a 45 graus com um halter em cada mão.",
+    "Deixe os braços pendurados, cotovelos para dentro, palmas para frente e polegares para fora. Mantenha essa posição das mãos, sem girar, durante todo o movimento.",
+    "Expire e suba os dois halteres juntos até os bíceps contraírem totalmente, sem balançar. Segure um segundo no topo.",
+    "Inspire e volte lentamente à posição inicial. Repita pelo número recomendado de repetições."
+  ],
+  "Flutter_Kicks": [
+    "Deite-se de bruços em um banco reto com o quadril na borda, pernas esticadas com os pés longe do chão e os braços sobre o banco, segurando a borda da frente.",
+    "Contraia glúteos e posteriores e estenda as pernas até ficarem alinhadas com o quadril.",
+    "Suba a perna esquerda mais alto que a direita.",
+    "Abaixe a esquerda enquanto sobe a direita.",
+    "Continue alternando, como uma pernada de crawl, com movimento controlado e respiração normal, até completar as repetições de cada perna."
+  ],
+  "Front_Cable_Raise": [
+    "Na polia baixa, segure com a mão esquerda a manopla simples.",
+    "De costas para a polia, deixe o braço estendido com a manopla na frente das coxas, palma voltada para elas.",
+    "Sem balançar o tronco, eleve o braço à frente com leve flexão no cotovelo, palma sempre para baixo, até ficar um pouco acima da horizontal. Expire e pause um segundo.",
+    "Inspire e abaixe lentamente até a posição inicial.",
+    "Termine as repetições com esse braço e troque para o direito."
+  ],
+  "Front_Dumbbell_Raise": [
+    "Em pé, com o tronco reto, segure os halteres à frente das coxas, braços estendidos e palmas voltadas para elas.",
+    "Sem balançar o tronco, eleve o halter esquerdo à frente, com leve flexão no cotovelo e palma para baixo, até um pouco acima da horizontal. Expire e pause um segundo. Inspire depois da pausa.",
+    "Abaixe o halter lentamente enquanto sobe o direito.",
+    "Continue alternando até completar as repetições de cada braço."
+  ],
+  "Front_Incline_Dumbbell_Raise": [
+    "Sente-se em um banco inclinado entre 30 e 60 graus, com um halter em cada mão. Você pode variar o ângulo para estimular o músculo de forma diferente.",
+    "Estenda os braços à frente, palmas para baixo, com os halteres cerca de 2,5 cm acima das coxas.",
+    "Eleve os halteres lentamente, com os cotovelos travados, até ficarem um pouco acima dos ombros. Aperte um segundo no topo e expire. Mantenha a cabeça apoiada no banco e os pés no chão.",
+    "Abaixe os braços inspirando e repita pelo número recomendado de repetições."
   ]
 }
